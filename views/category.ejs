@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= categoryName %></title>
+  </head>
+  <body>
+    <h1><%= categoryName %></h1>
+      <% if(allCatsInCategory.length > 0){%>
+       <% allCatsInCategory.forEach(cat=>{ %>
+        <%- include("components/catCard",{cat:cat}) %>
+        <%})%>
+    <%}else{%>
+        <h2>No Categories Yet. Add one</h2>
+   <% } %>
+  </body>
+</html>

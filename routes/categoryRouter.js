@@ -4,4 +4,8 @@ import * as categoryController from "../controller/categoryController.js";
 const categoryRouter = new Router();
 
 categoryRouter.get("/", categoryController.getAllCategories);
+
+categoryRouter
+  .route("/:catpatternid")
+  .get(categoryController.getAllCatsInCategory);
 export default categoryRouter;

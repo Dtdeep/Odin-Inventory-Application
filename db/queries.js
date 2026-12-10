@@ -4,3 +4,20 @@ export const selectAllCategories = async () => {
   const { rows } = await pool.query("SELECT * FROM cat_pattern;");
   return rows;
 };
+
+export const selectAllCatsInCategory = async (catPatternId) => {
+  const { rows } = await pool.query(
+    "SELECT c.*, cm.cat_name as mother FROM cat as c INNER JOIN cat_pattern as cp on c.cat_id = cp.cat_pattern_id left join cat as cm on cm.cat_id = c.mother_id where cp.cat_pattern_id = $1",
+    [catPatternId],
+  );
+
+  return rows;
+};
+
+export const selectCatPattern = async (catPatternId) => {
+  const { rows } = await pool.query(
+    "SELECT * FROM cat_pattern where cat_pattern_id = $1",
+    [catPatternId],
+  );
+  return rows;
+};
