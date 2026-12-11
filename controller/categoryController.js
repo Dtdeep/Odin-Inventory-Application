@@ -1,4 +1,21 @@
 import * as queries from "../db/queries.js";
+import { query, body, matchedData, validationResult } from "express-validator";
+
+const validateCategory = [
+  body("patternName")
+    .trim()
+    .notEmpty()
+    .withMessage("Pattern Name is Required")
+    .isLength({ min: 1, max: 256 })
+    .withMessage("Pattern Name should be between 1 and 256 characters"),
+  ,
+  body("patternDescription")
+    .trim()
+    .notEmpty()
+    .withMessage("Pattern Description is Required")
+    .isLength({ min: 1, max: 1024 })
+    .withMessage("Pattern Description should be between 1 and 1024 characters"),
+];
 
 export const getAllCategories = async (req, res) => {
   const allCategories = await queries.selectAllCategories();
@@ -23,18 +40,24 @@ export const getCreateCategoryForm = async (req, res) => {
   res.render("createCategoryForm");
 };
 
-export const createCategory = async (req, res) => {
-  const patternName = req.body.patternName;
-  const patternDescription = req.body.patternDescription;
-  console.log(
-    "pattern Description:",
-    patternDescription,
-    "pattern name:",
-    patternName,
-  );
-  await queries.insertNewCategory(patternName, patternDescription);
-  res.redirect("/");
-};
+export const createCategory = [
+  validateCategory,
+  async (req, res) => {
+    const errors = validationResult(req);
+    const { patternName, patternDescription } = matchedData(req);
+
+    if (!errors.isEmpty()) {
+      res.status(400).render("createCategoryForm", {
+        patternName: patternName,
+        patternDescription: patternDescription,
+        errors: errors.array(),
+      });
+      return;
+    }
+    await queries.insertNewCategory(patternName, patternDescription);
+    res.redirect("/");
+  },
+];
 
 export const deleteCategory = async (req, res) => {
   const categoryIdToDelete = req.params.catpatternid;
