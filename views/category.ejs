@@ -8,7 +8,7 @@
   <body>
     <h1><%= category[0].pattern_name %></h1>
     <a href="/">Go back to homepage</a><br>
-    <a href="">Edit Category</a> <br>
+    <a href="/category/<%=category[0].cat_pattern_id%>/edit">Edit Category</a> <br>
     <button id="deleteBtn">Delete Category</button>
       <% if(allCatsInCategory.length > 0){%>
        <% allCatsInCategory.forEach(cat=>{ %>
@@ -30,7 +30,6 @@
 
         deleteBtn();
         })
-       
       </script>
   </body>
 </html>

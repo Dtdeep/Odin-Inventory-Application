@@ -1,5 +1,11 @@
 import * as queries from "../db/queries.js";
-import { query, body, matchedData, validationResult } from "express-validator";
+import {
+  param,
+  query,
+  body,
+  matchedData,
+  validationResult,
+} from "express-validator";
 
 const validateCategory = [
   body("patternName")
@@ -17,24 +23,36 @@ const validateCategory = [
     .withMessage("Pattern Description should be between 1 and 1024 characters"),
 ];
 
+const validateGetCategory = [param("catpatternid").isNumeric()];
+
 export const getAllCategories = async (req, res) => {
   const allCategories = await queries.selectAllCategories();
   console.table(allCategories);
   res.render("index", { title: "Categories", categories: allCategories });
 };
 
-export const getAllCatsInCategory = async (req, res) => {
-  const catPatternId = req.params.catpatternid; //this needs express-validator to validate that this is a number
-  console.log(catPatternId);
-  const allCatsInCategory = await queries.selectAllCatsInCategory(catPatternId);
-  const category = await queries.selectCatPattern(catPatternId);
-  console.table(allCatsInCategory);
-  console.table(category[0].pattern_name);
-  res.render("category", {
-    category: category,
-    allCatsInCategory: allCatsInCategory,
-  });
-};
+export const getAllCatsInCategory = [
+  validateGetCategory,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      throw new Error("Not allowed");
+    }
+    const { catpatternid } = matchedData(req);
+    const allCatsInCategory =
+      await queries.selectAllCatsInCategory(catpatternid);
+    const category = await queries.selectCatPattern(catpatternid);
+    if (category.length <= 0) {
+      throw new Error("Category Not Found");
+    }
+    console.table(allCatsInCategory);
+    console.table(category[0].pattern_name);
+    res.render("category", {
+      category: category,
+      allCatsInCategory: allCatsInCategory,
+    });
+  },
+];
 
 export const getCreateCategoryForm = async (req, res) => {
   res.render("createCategoryForm");
@@ -64,4 +82,8 @@ export const deleteCategory = async (req, res) => {
   queries.deleteCategory(categoryIdToDelete);
   console.log("Success!");
   res.sendStatus(204);
+};
+
+export const getEditCategoryForm = async (req, res) => {
+  res.render("editCategoryForm");
 };

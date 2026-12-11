@@ -13,6 +13,14 @@ app.get("/", (req, res) => {
   res.redirect("/category");
 });
 app.use("/category", categoryRouter);
+
+app.use((error, req, res, next) => {
+  if (error) {
+    console.log(error);
+    res.status(500).render("errorPage", { error: error });
+  }
+});
+
 app.listen(process.env.PORT, (error) => {
   if (error) {
     console.log(error);
