@@ -8,6 +8,7 @@
   </head>
   <body>
     <h1><%=title %></h1>
+    <a href="/category/create">Create Category</a>
     <% if(categories.length > 0){%>
        <% categories.forEach(category=>{ %>
         <%- include("components/categoryCard",{category:category}) %>

@@ -21,3 +21,10 @@ export const selectCatPattern = async (catPatternId) => {
   );
   return rows;
 };
+
+export const insertNewCategory = async (patternName, patternDescription) => {
+  await pool.query(
+    "INSERT INTO cat_pattern(pattern_name,description) VALUES ($1,$2)",
+    [patternName, patternDescription],
+  );
+};

@@ -6,6 +6,12 @@ const categoryRouter = new Router();
 categoryRouter.get("/", categoryController.getAllCategories);
 
 categoryRouter
+  .route("/create")
+  .get(categoryController.getCreateCategoryForm)
+  .post(categoryController.createCategory);
+
+categoryRouter
   .route("/:catpatternid")
   .get(categoryController.getAllCatsInCategory);
+
 export default categoryRouter;

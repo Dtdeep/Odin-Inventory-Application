@@ -18,3 +18,20 @@ export const getAllCatsInCategory = async (req, res) => {
     allCatsInCategory: allCatsInCategory,
   });
 };
+
+export const getCreateCategoryForm = async (req, res) => {
+  res.render("createCategoryForm");
+};
+
+export const createCategory = async (req, res) => {
+  const patternName = req.body.patternName;
+  const patternDescription = req.body.patternDescription;
+  console.log(
+    "pattern Description:",
+    patternDescription,
+    "pattern name:",
+    patternName,
+  );
+  await queries.insertNewCategory(patternName, patternDescription);
+  res.redirect("/");
+};
