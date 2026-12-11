@@ -28,3 +28,9 @@ export const insertNewCategory = async (patternName, patternDescription) => {
     [patternName, patternDescription],
   );
 };
+
+export const deleteCategory = async (categoryId) => {
+  await pool.query("DELETE FROM cat_pattern WHERE cat_pattern_id = $1", [
+    categoryId,
+  ]);
+};

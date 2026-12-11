@@ -14,7 +14,7 @@ export const getAllCatsInCategory = async (req, res) => {
   console.table(allCatsInCategory);
   console.table(category[0].pattern_name);
   res.render("category", {
-    categoryName: category[0].pattern_name,
+    category: category,
     allCatsInCategory: allCatsInCategory,
   });
 };
@@ -34,4 +34,11 @@ export const createCategory = async (req, res) => {
   );
   await queries.insertNewCategory(patternName, patternDescription);
   res.redirect("/");
+};
+
+export const deleteCategory = async (req, res) => {
+  const categoryIdToDelete = req.params.catpatternid;
+  queries.deleteCategory(categoryIdToDelete);
+  console.log("Success!");
+  res.sendStatus(204);
 };

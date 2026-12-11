@@ -12,6 +12,7 @@ categoryRouter
 
 categoryRouter
   .route("/:catpatternid")
-  .get(categoryController.getAllCatsInCategory);
+  .get(categoryController.getAllCatsInCategory)
+  .delete(categoryController.deleteCategory);
 
 export default categoryRouter;

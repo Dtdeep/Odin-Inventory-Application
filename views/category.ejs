@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= categoryName %></title>
+    <title><%= category[0].pattern_name %></title>
   </head>
   <body>
-    <h1><%= categoryName %></h1>
+    <h1><%= category[0].pattern_name %></h1>
+    <a href="/">Go back to homepage</a><br>
+    <a href="">Edit Category</a> <br>
+    <button id="deleteBtn">Delete Category</button>
       <% if(allCatsInCategory.length > 0){%>
        <% allCatsInCategory.forEach(cat=>{ %>
         <%- include("components/catCard",{cat:cat}) %>
@@ -14,5 +17,20 @@
     <%}else{%>
         <h2>No Cats Yet. Add one</h2>
    <% } %>
+      <script>
+        document.getElementById('deleteBtn').addEventListener("click",()=>{
+           const deleteBtn = async ()=>{
+          console.log("Mikay")
+          confirm("Are you sure you want to delete?")
+          const res = await fetch("http://localhost:6767/category/<%=category[0].cat_pattern_id%>",{
+            method:"DELETE"
+          });
+          if (res.ok) window.location.href = "/category";
+        }
+
+        deleteBtn();
+        })
+       
+      </script>
   </body>
 </html>

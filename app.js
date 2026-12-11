@@ -13,7 +13,7 @@ app.get("/", (req, res) => {
   res.redirect("/category");
 });
 app.use("/category", categoryRouter);
-app.listen(6767, (error) => {
+app.listen(process.env.PORT, (error) => {
   if (error) {
     console.log(error);
   }
