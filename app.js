@@ -1,6 +1,7 @@
 import path from "node:path";
 import express from "express";
 import categoryRouter from "./routes/categoryRouter.js";
+import catRouter from "./routes/catRouter.js";
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.get("/", (req, res) => {
   res.redirect("/category");
 });
 app.use("/category", categoryRouter);
+app.use("/cat", catRouter);
 
 app.use((error, req, res, next) => {
   if (error) {

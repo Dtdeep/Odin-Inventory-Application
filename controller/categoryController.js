@@ -1,4 +1,5 @@
-import * as queries from "../db/queries.js";
+import * as queries from "../db/categoryQueries.js";
+import { format } from "date-fns";
 import {
   param,
   query,
@@ -54,6 +55,7 @@ export const getAllCatsInCategory = [
     res.render("category", {
       category: category,
       allCatsInCategory: allCatsInCategory,
+      formatDate: format,
     });
   },
 ];

@@ -12,7 +12,7 @@
     <button id="deleteBtn">Delete Category</button>
       <% if(allCatsInCategory.length > 0){%>
        <% allCatsInCategory.forEach(cat=>{ %>
-        <%- include("components/catCard",{cat:cat}) %>
+        <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
         <%})%>
     <%}else{%>
         <h2>No Cats Yet. Add one</h2>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Full Details</title>
+  </head>
+  <body>
+    <a href="/category">Go Back To Homepage</a>
+    <h1>Cat Full Details</h1>
+    <h2>Name: <%=locals.parentCat.cat_name%></h2>
+    <p>Birth Date: <%=formatDate(parentCat.birth_date,"MMMM dd yyyy")%></p>
+    <p>Sex: <%=parentCat.sex%></p>
+    <p>Personality: <%=parentCat.personality%></p>
+    <p>mother: <%=parentCat.mother%></p>
+
+    <h1><%=locals.parentCat.cat_name%>'s Children:</h1>
+  </body>
+</html>
