@@ -34,3 +34,10 @@ export const deleteCategory = async (categoryId) => {
     categoryId,
   ]);
 };
+
+export const updateCategory = async (newName, newDescription, categoryId) => {
+  await pool.query(
+    "UPDATE cat_pattern SET pattern_name = $1, description=$2 WHERE cat_pattern_id = $3",
+    [newName, newDescription, categoryId],
+  );
+};

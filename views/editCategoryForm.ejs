@@ -7,5 +7,33 @@
   </head>
   <body>
     <h1>Hello I am the edit cateogory form page</h1>
+    <a href="/category/<%=locals.category.cat_pattern_id%>">
+      Go Back To Category
+    </a>
+     <% if(locals.errors) { %>
+       <% errors.forEach(error=>{%>
+            <p><%=error.msg%></p>
+       <% })%>
+    <%}%>
+    <form
+      action="/category/<%=locals.category.cat_pattern_id%>/edit"
+      method="POST"
+    >
+      <label for="patternName"
+        >Pattern Name:
+        <input
+          type="text"
+          id="patternName"
+          name="patternName"
+          value="<%=locals.category.pattern_name%>"
+      /></label>
+      <label for="patternDescription"
+        >Pattern Description
+        <textarea name="patternDescription" id="patternDescription">
+       <%=locals.category.description%></textarea
+        >
+      </label>
+      <button id="submit-button" type="submit">Submit</button>
+    </form>
   </body>
 </html>

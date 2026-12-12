@@ -7,7 +7,7 @@ import {
   validationResult,
 } from "express-validator";
 
-const validateCategory = [
+const validateCreateCategory = [
   body("patternName")
     .trim()
     .notEmpty()
@@ -23,7 +23,11 @@ const validateCategory = [
     .withMessage("Pattern Description should be between 1 and 1024 characters"),
 ];
 
-const validateGetCategory = [param("catpatternid").isNumeric()];
+const validateGetCategory = [
+  param("catpatternid")
+    .isNumeric()
+    .withMessage("Not Allowed should be numeric"),
+];
 
 export const getAllCategories = async (req, res) => {
   const allCategories = await queries.selectAllCategories();
@@ -59,7 +63,7 @@ export const getCreateCategoryForm = async (req, res) => {
 };
 
 export const createCategory = [
-  validateCategory,
+  validateCreateCategory,
   async (req, res) => {
     const errors = validationResult(req);
     const { patternName, patternDescription } = matchedData(req);
@@ -70,7 +74,6 @@ export const createCategory = [
         patternDescription: patternDescription,
         errors: errors.array(),
       });
-      return;
     }
     await queries.insertNewCategory(patternName, patternDescription);
     res.redirect("/");
@@ -84,6 +87,48 @@ export const deleteCategory = async (req, res) => {
   res.sendStatus(204);
 };
 
-export const getEditCategoryForm = async (req, res) => {
-  res.render("editCategoryForm");
-};
+export const getEditCategoryForm = [
+  validateGetCategory,
+  async (req, res) => {
+    const results = validationResult(req);
+    if (!results.isEmpty()) {
+      throw new Error("Not allowed");
+    }
+    const { catpatternid } = matchedData(req);
+    const category = await queries.selectCatPattern(catpatternid);
+    if (category.length <= 0) {
+      throw new Error("Not Found ");
+    }
+    console.log("dis the category", catpatternid);
+    console.log(category);
+    res.render("editCategoryForm", { category: category[0] });
+  },
+];
+
+export const updateACategory = [
+  validateCreateCategory,
+  validateGetCategory,
+  async (req, res) => {
+    const validationAllResults = validationResult(req);
+    if (!validationAllResults.isEmpty()) {
+      const paramErrors = validationAllResults
+        .array()
+        .filter((e) => e.location === "params");
+      if (paramErrors.length) {
+        throw new Error("Not allowed");
+      }
+      res.status(400).render("editCategoryForm", {
+        category: {
+          cat_pattern_id: req.params.catpatternid,
+          pattern_name: req.body.patternName,
+          description: req.body.patternDescription,
+        },
+        errors: validationAllResults.array(),
+      });
+      return;
+    }
+    const { patternName, patternDescription, catpatternid } = matchedData(req);
+    await queries.updateCategory(patternName, patternDescription, catpatternid);
+    res.redirect(`/category/${catpatternid}`);
+  },
+];

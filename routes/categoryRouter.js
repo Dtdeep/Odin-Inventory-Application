@@ -15,9 +15,9 @@ categoryRouter
   .get(categoryController.getAllCatsInCategory)
   .delete(categoryController.deleteCategory);
 
-categoryRouter.get(
-  "/:catpatternid/edit",
-  categoryController.getEditCategoryForm,
-);
+categoryRouter
+  .route("/:catpatternid/edit")
+  .get(categoryController.getEditCategoryForm)
+  .post(categoryController.updateACategory);
 
 export default categoryRouter;
