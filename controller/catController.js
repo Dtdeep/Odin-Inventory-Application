@@ -3,7 +3,14 @@ import * as catQueries from "../db/catQueries.js";
 import { selectAllCategories } from "../db/categoryQueries.js";
 import { format } from "date-fns";
 const validateCatId = [query("catid").notEmpty().isNumeric()];
-
+const validateCatForm = [
+  body("catName")
+    .trim()
+    .notEmpty()
+    .withMessage("Cat Name is Required")
+    .isLength({ min: 1, max: 128 })
+    .withMessage("Cat Name should be below 128 characters"),
+];
 export const getAllDetailsCat = [
   validateCatId,
   async (req, res) => {
@@ -23,11 +30,29 @@ export const getAllDetailsCat = [
   },
 ];
 
-export const getCatForm = async (req, res) => {
-  const allCategories = await selectAllCategories();
-  const allFCats = await catQueries.selectAllFemaleCats();
+const renderCatForm = async (res, errors = []) => {
+  const { allCategories, allFCats } = await Promise.all([
+    selectAllCategories(),
+    await catQueries.selectAllFemaleCats(),
+  ]);
   res.render("catForm", {
-    allFCats: allFCats,
-    allCategories: allCategories,
+    allFCats,
+    allCategories,
+    errors,
   });
 };
+
+export const getCatForm = async (req, res) => {
+  renderCatForm(res);
+};
+
+export const postCatForm = [
+  validateCatForm,
+  async (req, res) => {
+    const results = validationResult(req);
+    if (!results.isEmpty()) {
+      renderCatForm(res, results.array());
+    }
+    // continue diria redirection and catQueries into creating a new cat row but of course continue sa sa validation
+  },
+];

@@ -8,8 +8,13 @@
   <body>
     <h1>Create Cat!</h1>
     <a href="/category">Go Back To Home</a>
+     <% if(locals.errors) { %>
+       <% locals.errors.forEach(error=>{%>
+            <p><%=error.msg%></p>
+       <% })%>
+    <%}%>
     <form action="/cat/create" method="POST">
-      <label for="catName"
+      <label 
         >Cat Name: <input type="text" name="catName"
       /></label>
       <label for="birthDate">Birth Date<input type="date" /></label>
