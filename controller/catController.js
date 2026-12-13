@@ -8,14 +8,34 @@ const validateCatForm = [
     .trim()
     .notEmpty()
     .withMessage("Cat Name is Required")
-    .isLength({ min: 1, max: 128 })
+    .isLength({ min: 0, max: 128 })
     .withMessage("Cat Name should be below 128 characters"),
   body("birthDate")
-    .optional()
+    .optional({ values: "falsy" })
     .isDate()
-    .withMessage("Should be a Date")
-    .isBefore(new Date())
+    .withMessage("Birth Date should be a Date")
+    .isBefore()
     .withMessage("Date of birth should be before Today"),
+  body("sex")
+    .optional({ values: "falsy" })
+    .isIn(["male", "female"])
+    .withMessage("Sex can only be either Male or Female"),
+  body("isAlive")
+    .optional({ values: "falsy" })
+    .isIn(["true", "false"])
+    .withMessage("Status can only be alive or in heaven"),
+  body("personality")
+    .optional({ values: "falsy" })
+    .isLength({ min: 0, max: 1024 })
+    .withMessage("Personality shoud be below 1024 characters"),
+  body("mother")
+    .optional({ values: "falsy" })
+    .isNumeric()
+    .withMessage("Should be a proper Category Id"),
+  body("categoryId")
+    .optional({ values: "falsy" })
+    .isNumeric()
+    .withMessage("Should be a proper Mother Id"),
 ];
 export const getAllDetailsCat = [
   validateCatId,
@@ -59,7 +79,36 @@ export const postCatForm = [
     if (!results.isEmpty()) {
       renderCatForm(res, results.array());
     }
-
+    const {
+      catName,
+      birthDate,
+      sex,
+      isAlive,
+      personality,
+      mother,
+      categoryId,
+    } = matchedData(req);
+    console.log("SUBMITTING");
+    console.log(
+      catName,
+      birthDate,
+      sex,
+      isAlive,
+      personality,
+      mother,
+      categoryId,
+    );
+    await catQueries.insertNewCat(
+      catName,
+      birthDate,
+      sex,
+      isAlive,
+      personality,
+      mother,
+      categoryId,
+    );
+    console.log("Inserting Done");
+    res.redirect("/");
     // continue diria redirection and catQueries into creating a new cat row but of course continue sa sa validation
   },
 ];

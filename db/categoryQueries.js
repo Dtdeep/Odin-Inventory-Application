@@ -7,7 +7,7 @@ export const selectAllCategories = async () => {
 
 export const selectAllCatsInCategory = async (catPatternId) => {
   const { rows } = await pool.query(
-    "SELECT c.*, cm.cat_name as mother FROM cat as c INNER JOIN cat_pattern as cp on c.cat_id = cp.cat_pattern_id left join cat as cm on cm.cat_id = c.mother_id where cp.cat_pattern_id = $1",
+    "SELECT c.*, cm.cat_name as mother FROM cat as c INNER JOIN cat_pattern as cp on c.cat_pattern_id = cp.cat_pattern_id left join cat as cm on cm.cat_id = c.mother_id where cp.cat_pattern_id = $1",
     [catPatternId],
   );
 

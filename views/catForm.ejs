@@ -6,7 +6,7 @@
     <title>Document</title>
   </head>
   <body>
-    <h1>Create Cat!</h1>
+    <h1>Add a new Cat!</h1>
     <a href="/category">Go Back To Home</a>
      <% if(locals.errors) { %>
        <% locals.errors.forEach(error=>{%>
@@ -17,19 +17,26 @@
       <label 
         >Cat Name: <input type="text" name="catName"
       /></label>
-      <label for="birthDate">Birth Date<input type="date" /></label>
+      <label for="birthDate">Birth Date<input type="date" name="birthDate" /></label>
       <label
         >Sex
         <select name="sex" id="sex">
+          <option value="">Select Gender</option>
           <option value="male">Male</option>
           <option value="female">Female</option>
         </select></label
       >
-      <label>Is Alive <input type="checkbox" name="isAlive" /></label>
+      <div>
+        Status: 
+        <label><input type="radio" name="isAlive" value="true"/>is Alive</label>
+        <label><input type="radio" name="isAlive" value="false" />is in Heaven</label>
+      </div>
+
       <label>Personality <textarea name="personality"></textarea></label>
       <label
         >Category
         <select name="categoryId">
+          <option value="">Select Category</option>
             <% locals.allCategories.forEach(category => { %>
                 <option value="<%= category.cat_pattern_id %>"><%= category.pattern_name %></option>
             <% }) %>
@@ -38,9 +45,11 @@
       <label
         >Cat's Mother
         <select name="mother">
+          <option value="">Select Mother</option>
              <% locals.allFCats.forEach(cat => { %>
                 <option value="<%= cat.cat_id %>"><%= cat.cat_name %></option>
-            <% }) %></select
+            <% }) %>
+        </select
       ></label>
       <button type="submit">Submit</button>
     </form>
