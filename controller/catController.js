@@ -10,6 +10,12 @@ const validateCatForm = [
     .withMessage("Cat Name is Required")
     .isLength({ min: 1, max: 128 })
     .withMessage("Cat Name should be below 128 characters"),
+  body("birthDate")
+    .optional()
+    .isDate()
+    .withMessage("Should be a Date")
+    .isBefore(new Date())
+    .withMessage("Date of birth should be before Today"),
 ];
 export const getAllDetailsCat = [
   validateCatId,
@@ -31,9 +37,9 @@ export const getAllDetailsCat = [
 ];
 
 const renderCatForm = async (res, errors = []) => {
-  const { allCategories, allFCats } = await Promise.all([
+  const [allCategories, allFCats] = await Promise.all([
     selectAllCategories(),
-    await catQueries.selectAllFemaleCats(),
+    catQueries.selectAllFemaleCats(),
   ]);
   res.render("catForm", {
     allFCats,
@@ -53,6 +59,7 @@ export const postCatForm = [
     if (!results.isEmpty()) {
       renderCatForm(res, results.array());
     }
+
     // continue diria redirection and catQueries into creating a new cat row but of course continue sa sa validation
   },
 ];
