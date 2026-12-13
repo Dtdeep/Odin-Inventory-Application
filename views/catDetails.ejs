@@ -6,7 +6,10 @@
     <title>Cat Full Details</title>
   </head>
   <body>
-    <a href="/category">Go Back To Homepage</a>
+    <a href="/category">Go Back To Homepage</a> <br />
+    <a href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
+    <a href="cat/<%=locals.parentCat.cat_id%>/delete">Delete Cat</a>
+
     <h1>Cat Full Details</h1>
     <h2>Name: <%=locals.parentCat.cat_name%></h2>
     <p>Birth Date: <%=formatDate(parentCat.birth_date,"MMMM dd yyyy")%></p>

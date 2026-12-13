@@ -56,20 +56,30 @@ export const getAllDetailsCat = [
   },
 ];
 
-const renderCatForm = async (res, errors = []) => {
+const renderCatForm = async (
+  res,
+  action,
+  title,
+  errors = [],
+  previousValues,
+) => {
   const [allCategories, allFCats] = await Promise.all([
     selectAllCategories(),
     catQueries.selectAllFemaleCats(),
   ]);
+
   res.render("catForm", {
     allFCats,
     allCategories,
     errors,
+    action,
+    title,
+    previousValues,
   });
 };
 
 export const getCatForm = async (req, res) => {
-  renderCatForm(res);
+  renderCatForm(res, "/cat/create", "Add a new Cat!");
 };
 
 export const postCatForm = [
@@ -77,7 +87,7 @@ export const postCatForm = [
   async (req, res) => {
     const results = validationResult(req);
     if (!results.isEmpty()) {
-      renderCatForm(res, results.array());
+      renderCatForm(res, "/cat/create", "Add a new Cat!", results.array());
     }
     const {
       catName,
@@ -112,3 +122,17 @@ export const postCatForm = [
     // continue diria redirection and catQueries into creating a new cat row but of course continue sa sa validation
   },
 ];
+
+export const getEditCatForm = async (req, res) => {
+  const catId = req.params.catid;
+  const currentCatValues = await catQueries.selectSpecificCat(catId);
+  // The input type date only accepts the date format of YYYY-MM-DD, the database does that but pg automatically sets Date datatype into a Date object with additional details like timezone
+  // so the plan is first turn that into a normal YYY-MM-DD format using format() from date-fns
+  renderCatForm(
+    res,
+    `/cat/${catId}/update`,
+    `Edit Cat Detail for ${currentCatValues[0].cat_name}`,
+    [],
+    currentCatValues[0],
+  );
+};

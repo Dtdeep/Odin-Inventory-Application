@@ -8,5 +8,5 @@
 
 "cat?catid=catid" shows the specific cat's details and all their childrens. Update and delete button should be shown here via triple dot button and clicking that creates a modal that redirects them to get update, while deleting sends a confirmation button and when clicked sends a post request to delete and redirect to home.
 "cat/create"
-"cat/update"
-"cat/delete"
+"cat/:catid/update"
+"cat/:catid/delete"

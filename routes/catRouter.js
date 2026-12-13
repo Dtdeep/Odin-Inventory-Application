@@ -10,4 +10,6 @@ catRouter
   .get(catController.getCatForm)
   .post(catController.postCatForm);
 
+catRouter.route("/:catid/update").get(catController.getEditCatForm);
+
 export default catRouter;
