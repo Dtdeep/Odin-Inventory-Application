@@ -36,3 +36,30 @@ export const insertNewCat = async (
     [catName, birthDate, sex, isAlive, personality, catPatternId, motherId],
   );
 };
+
+export const updateCat = async (
+  catId,
+  catName,
+  birthDate,
+  sex,
+  isAlive,
+  personality,
+  mother,
+  categoryId,
+) => {
+  console.log(
+    "Updating cat",
+    catId,
+    catName,
+    birthDate,
+    sex,
+    isAlive,
+    personality,
+    mother,
+    categoryId,
+  );
+  pool.query(
+    "UPDATE cat SET cat_name = $2, birth_date = $3, sex = $4, isalive = $5, personality = $6, cat_pattern_id = $7, mother_id = $8 WHERE cat_id = $1",
+    [catId, catName, birthDate, sex, isAlive, personality, categoryId, mother],
+  );
+};

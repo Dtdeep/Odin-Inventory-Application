@@ -126,15 +126,14 @@ export const postCatForm = [
 export const getEditCatForm = async (req, res) => {
   const catId = req.params.catid;
   const currentCatValues = await catQueries.selectSpecificCat(catId);
-  // The input type date only accepts the date format of YYYY-MM-DD, the database does that but pg automatically sets Date datatype into a Date object with additional details like timezone
-  // so the plan is first turn that into a normal YYYY-MM-DD format using format() from date-fns
+
   if (currentCatValues.length > 0 && currentCatValues[0].birth_date) {
     currentCatValues[0].birth_date = format(
       currentCatValues[0].birth_date,
       "yyyy-MM-dd",
     );
   }
-  console.log("NEW FORMATTED DATE!", currentCatValues);
+
   renderCatForm(
     res,
     `/cat/${catId}/update`,
@@ -143,3 +142,56 @@ export const getEditCatForm = async (req, res) => {
     currentCatValues[0],
   );
 };
+
+export const postEditCat = [
+  validateCatForm,
+  async (req, res) => {
+    const catId = req.params.catid;
+    const [cat] = await catQueries.selectSpecificCat(catId);
+
+    const results = validationResult(req);
+    if (!results.isEmpty()) {
+      const previousValues = {
+        cat_id: cat.cat_id,
+        cat_name: req.body.catName,
+        birth_date: req.body.birthDate,
+        sex: req.body.sex,
+        isalive: req.body.isAlive,
+        personality: req.body.personality,
+        cat_pattern_id: req.body.categoryId,
+        mother_id: req.body.mother,
+      };
+      console.log("previousValue", previousValues);
+
+      renderCatForm(
+        res,
+        `/cat/${catId}/update`,
+        `Edit Cat Detail for ${cat.cat_name}`,
+        results.array(),
+        previousValues,
+      );
+      return;
+    }
+    const {
+      catName,
+      birthDate,
+      sex,
+      isAlive,
+      personality,
+      mother,
+      categoryId,
+    } = matchedData(req);
+    await catQueries.updateCat(
+      catId,
+      catName,
+      birthDate,
+      sex,
+      isAlive,
+      personality,
+      mother,
+      categoryId,
+    );
+    res.redirect("/");
+    console.log("Done Updating!");
+  },
+];
