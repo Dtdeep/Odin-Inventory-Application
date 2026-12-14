@@ -95,8 +95,8 @@ export const postCatForm = [
       sex,
       isAlive,
       personality,
-      mother,
       categoryId,
+      mother,
     } = matchedData(req);
     console.log("SUBMITTING");
     console.log(
@@ -105,8 +105,8 @@ export const postCatForm = [
       sex,
       isAlive,
       personality,
-      mother,
       categoryId,
+      mother,
     );
     await catQueries.insertNewCat(
       catName,
@@ -114,8 +114,8 @@ export const postCatForm = [
       sex,
       isAlive,
       personality,
-      mother,
       categoryId,
+      mother,
     );
     console.log("Inserting Done");
     res.redirect("/");
@@ -127,7 +127,14 @@ export const getEditCatForm = async (req, res) => {
   const catId = req.params.catid;
   const currentCatValues = await catQueries.selectSpecificCat(catId);
   // The input type date only accepts the date format of YYYY-MM-DD, the database does that but pg automatically sets Date datatype into a Date object with additional details like timezone
-  // so the plan is first turn that into a normal YYY-MM-DD format using format() from date-fns
+  // so the plan is first turn that into a normal YYYY-MM-DD format using format() from date-fns
+  if (currentCatValues.length > 0 && currentCatValues[0].birth_date) {
+    currentCatValues[0].birth_date = format(
+      currentCatValues[0].birth_date,
+      "yyyy-MM-dd",
+    );
+  }
+  console.log("NEW FORMATTED DATE!", currentCatValues);
   renderCatForm(
     res,
     `/cat/${catId}/update`,

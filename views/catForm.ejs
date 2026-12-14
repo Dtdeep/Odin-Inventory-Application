@@ -27,26 +27,26 @@
       </label>
       <div>
         Status: 
-        <label><input type="radio" name="isAlive" value="true"/>is Alive</label>
-        <label><input type="radio" name="isAlive" value="false" />is in Heaven</label>
+        <label><input type="radio" name="isAlive" value="true" <%= locals.previousValues?.isalive == true ? 'checked' : '' %>/>is Alive</label>
+        <label><input type="radio" name="isAlive" value="false"<%= locals.previousValues?.isalive == false ? 'checked' : '' %> />is in Heaven</label>
       </div>
 
       <label>Personality <textarea name="personality"><%=locals.previousValues?.personality|| ''%></textarea></label>
       <label
         >Category
         <select name="categoryId">
-          <option value="">Select Category</option>
+          <option value="" <%= locals.previousValues?.cat_pattern_id == null ? 'selected' : '' %>>Select Category</option>
             <% locals.allCategories.forEach(category => { %>
-                <option value="<%= category.cat_pattern_id %>"><%= category.pattern_name %></option>
+                <option value="<%= category.cat_pattern_id %>" <%= locals.previousValues?.cat_pattern_id == category.cat_pattern_id ? 'selected' : '' %>><%= category.pattern_name %></option>
             <% }) %>
         </select
       ></label>
       <label
         >Cat's Mother
         <select name="mother">
-          <option value="">Select Mother</option>
+          <option value="" <%= locals.previousValues?.mother_id == null ? 'selected' : '' %>>Select Mother</option>
              <% locals.allFCats.forEach(cat => { %>
-                <option value="<%= cat.cat_id %>"><%= cat.cat_name %></option>
+                <option value="<%= cat.cat_id %>" <%= locals.previousValues?.mother_id == cat.cat_id ? 'selected' : '' %>><%= cat.cat_name %></option>
             <% }) %>
         </select
       ></label>
