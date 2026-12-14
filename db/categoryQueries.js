@@ -14,6 +14,14 @@ export const selectAllCatsInCategory = async (catPatternId) => {
   return rows;
 };
 
+export const selectAllCatsWNoCategory = async () => {
+  const { rows } = await pool.query(
+    "SELECT c.*,cm.cat_name AS mother_name FROM cat AS c LEFT JOIN cat AS cm on c.mother_id = cm.cat_id WHERE c.cat_pattern_id IS NULL",
+  );
+
+  return rows;
+};
+
 export const selectCatPattern = async (catPatternId) => {
   const { rows } = await pool.query(
     "SELECT * FROM cat_pattern where cat_pattern_id = $1",

@@ -19,5 +19,12 @@
    <% } %>
 
    <h2>Cats with no category</h2>
+    <% if(locals.allCatsNoCategory?.length > 0){%>
+       <% allCatsNoCategory.forEach(cat=>{ %>
+        <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
+        <%})%>
+    <%}else{%>
+        <h3>No Cats without a Category!</h3>
+   <% } %>
   </body>
 </html>

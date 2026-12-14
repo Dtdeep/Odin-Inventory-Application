@@ -63,3 +63,5 @@ export const updateCat = async (
     [catId, catName, birthDate, sex, isAlive, personality, categoryId, mother],
   );
 };
+
+

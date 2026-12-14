@@ -1,4 +1,4 @@
-import * as queries from "../db/categoryQueries.js";
+import * as categoryQueries from "../db/categoryQueries.js";
 import { format } from "date-fns";
 import {
   param,
@@ -31,9 +31,17 @@ const validateGetCategory = [
 ];
 
 export const getAllCategories = async (req, res) => {
-  const allCategories = await queries.selectAllCategories();
+  const allCategories = await categoryQueries.selectAllCategories();
+  const allCatsNoCategory = await categoryQueries.selectAllCatsWNoCategory();
+  console.log("All cats with no category!");
+  console.table(allCatsNoCategory);
   console.table(allCategories);
-  res.render("index", { title: "Categories", categories: allCategories });
+  res.render("index", {
+    title: "Categories",
+    categories: allCategories,
+    allCatsNoCategory,
+    formatDate: format,
+  });
 };
 
 export const getAllCatsInCategory = [
@@ -45,8 +53,8 @@ export const getAllCatsInCategory = [
     }
     const { catpatternid } = matchedData(req);
     const allCatsInCategory =
-      await queries.selectAllCatsInCategory(catpatternid);
-    const category = await queries.selectCatPattern(catpatternid);
+      await categoryQueries.selectAllCatsInCategory(catpatternid);
+    const category = await categoryQueries.selectCatPattern(catpatternid);
     if (category.length <= 0) {
       throw new Error("Category Not Found");
     }
@@ -77,14 +85,14 @@ export const createCategory = [
         errors: errors.array(),
       });
     }
-    await queries.insertNewCategory(patternName, patternDescription);
+    await categoryQueries.insertNewCategory(patternName, patternDescription);
     res.redirect("/");
   },
 ];
 
 export const deleteCategory = async (req, res) => {
   const categoryIdToDelete = req.params.catpatternid;
-  queries.deleteCategory(categoryIdToDelete);
+  categoryQueries.deleteCategory(categoryIdToDelete);
   console.log("Success!");
   res.sendStatus(204);
 };
@@ -97,7 +105,7 @@ export const getEditCategoryForm = [
       throw new Error("Not allowed");
     }
     const { catpatternid } = matchedData(req);
-    const category = await queries.selectCatPattern(catpatternid);
+    const category = await categoryQueries.selectCatPattern(catpatternid);
     if (category.length <= 0) {
       throw new Error("Not Found ");
     }
@@ -130,7 +138,11 @@ export const updateACategory = [
       return;
     }
     const { patternName, patternDescription, catpatternid } = matchedData(req);
-    await queries.updateCategory(patternName, patternDescription, catpatternid);
+    await categoryQueries.updateCategory(
+      patternName,
+      patternDescription,
+      catpatternid,
+    );
     res.redirect(`/category/${catpatternid}`);
   },
 ];
