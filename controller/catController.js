@@ -47,11 +47,17 @@ export const getAllDetailsCat = [
     }
     const { catid } = matchedData(req);
     const specificCat = await catQueries.selectSpecificCat(catid);
+    console.log("The cat's details: ");
     console.table(specificCat);
-    // const getAllChild = await ; need pani humanon for now add cat form sa focus
+    const getAllChild = await catQueries.selectAllCatChild(catid);
+    console.log("The cat's children: ");
+
+    console.table(getAllChild);
+
     res.render("catDetails", {
       parentCat: specificCat[0],
       formatDate: format,
+      getAllChild,
     });
   },
 ];

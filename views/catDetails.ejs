@@ -18,5 +18,12 @@
     <p>mother: <%=parentCat.mother%></p>
 
     <h1><%=locals.parentCat.cat_name%>'s Children:</h1>
+    <% if(locals.getAllChild?.length > 0){%>
+       <% getAllChild.forEach(cat=>{ %>
+        <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
+        <%})%>
+    <%}else{%>
+        <h2>Either this cat has no children or didnt add one</h2>
+   <% } %>
   </body>
 </html>

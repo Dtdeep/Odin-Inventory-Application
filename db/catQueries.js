@@ -11,9 +11,10 @@ export const selectSpecificCat = async (catId) => {
 };
 
 export const selectAllCatChild = async (motherId) => {
-  const { rows } = await pool.query("SELECT * FROM cat WHERE mother_id = $1", [
-    motherId,
-  ]);
+  const { rows } = await pool.query(
+    "SELECT c.*, cm.cat_name AS mother FROM cat AS c LEFT JOIN cat AS cm ON c.mother_id = cm.cat_id WHERE c.mother_id = $1",
+    [motherId],
+  );
 
   return rows;
 };
