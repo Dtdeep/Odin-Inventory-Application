@@ -65,3 +65,18 @@ export const updateCat = async (
     [catId, catName, birthDate, sex, isAlive, personality, categoryId, mother],
   );
 };
+
+export const deleteCat = async (catId) => {
+  const client = await pool.connect();
+  try {
+    client.query("BEGIN");
+    client.query("UPDATE cat SET mother_id = null WHERE cat_id = $1", [catId]);
+    client.query("DELETE FROM cat WHERE cat_id = $1", [catId]);
+    client.query("COMMIT");
+  } catch (error) {
+    client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+};

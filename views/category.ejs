@@ -17,19 +17,17 @@
     <%}else{%>
         <h2>No Cats Yet. Add one</h2>
    <% } %>
-      <script>
-        document.getElementById('deleteBtn').addEventListener("click",()=>{
-           const deleteBtn = async ()=>{
-          console.log("Mikay")
-          confirm("Are you sure you want to delete? Deleting will move all the cats in this category to no category.")
-          const res = await fetch("http://localhost:6767/category/<%=category[0].cat_pattern_id%>",{
-            method:"DELETE"
-          });
-          if (res.ok) window.location.href = "/category";
-        }
+     <script>
+        document.getElementById('deleteBtn').addEventListener("click", async () => {
+          const ok = confirm("Are you sure you want to delete? Deleting will move all the cats in this category to no category.");
+          if (!ok) return;
 
-        deleteBtn();
-        })
-      </script>
+          const res = await fetch("/category/<%= category[0].cat_pattern_id %>", {
+            method: "DELETE"
+          });
+
+          if (res.ok) window.location.href = "/category";
+        });
+</script>
   </body>
 </html>

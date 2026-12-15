@@ -15,4 +15,6 @@ catRouter
   .get(catController.getEditCatForm)
   .post(catController.postEditCat);
 
+catRouter.post("/:catid/delete", catController.deleteCat);
+
 export default catRouter;

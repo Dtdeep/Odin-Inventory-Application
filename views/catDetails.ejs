@@ -8,7 +8,17 @@
   <body>
     <a href="/category">Go Back To Homepage</a> <br />
     <a href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
-    <a href="cat/<%=locals.parentCat.cat_id%>/delete">Delete Cat</a>
+    <button command="show-modal" commandfor="my-dialog">Delete Cat</button>
+
+    <dialog id="my-dialog">
+      <form action="cat/<%=locals.parentCat.cat_id%>/delete" method="POST">
+        <input type="text" hidden name="catId" value="<%=locals.parentCat.cat_id%>">
+        <label>Password: <input type="password" name="password"></label>
+        <button type="submit">Delete</button>
+      </form>
+      <button commandfor="my-dialog" command="close">Cancel</button>
+    </dialog>
+    
 
     <h1>Cat Full Details</h1>
     <h2>Name: <%=locals.parentCat.cat_name%></h2>
@@ -23,7 +33,7 @@
         <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
         <%})%>
     <%}else{%>
-        <h2>Either this cat has no children or didnt add one</h2>
+        <h2>Either this cat has no children or wasnt added one</h2>
    <% } %>
   </body>
 </html>
