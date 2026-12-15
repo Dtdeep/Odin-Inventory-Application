@@ -2,9 +2,10 @@ import { query } from "express-validator";
 import pool from "./pool.js";
 
 export const selectSpecificCat = async (catId) => {
-  const { rows } = await pool.query("SELECT * FROM cat WHERE cat_id = $1", [
-    catId,
-  ]);
+  const { rows } = await pool.query(
+    "SELECT c.*, cm.cat_name AS mother FROM cat AS c LEFT JOIN cat AS cm ON c.mother_id = cm.cat_id WHERE c.cat_id = $1",
+    [catId],
+  );
 
   return rows;
 };
@@ -63,5 +64,3 @@ export const updateCat = async (
     [catId, catName, birthDate, sex, isAlive, personality, categoryId, mother],
   );
 };
-
-
