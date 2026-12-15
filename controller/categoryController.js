@@ -84,6 +84,7 @@ export const createCategory = [
         patternDescription: patternDescription,
         errors: errors.array(),
       });
+      return;
     }
     await categoryQueries.insertNewCategory(patternName, patternDescription);
     res.redirect("/");
