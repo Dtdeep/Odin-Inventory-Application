@@ -16,7 +16,7 @@ export const selectAllCatsInCategory = async (catPatternId) => {
 
 export const selectAllCatsWNoCategory = async () => {
   const { rows } = await pool.query(
-    "SELECT c.*,cm.cat_name AS mother_name FROM cat AS c LEFT JOIN cat AS cm on c.mother_id = cm.cat_id WHERE c.cat_pattern_id IS NULL",
+    "SELECT c.*,cm.cat_name AS mother FROM cat AS c LEFT JOIN cat AS cm on c.mother_id = cm.cat_id WHERE c.cat_pattern_id IS NULL",
   );
 
   return rows;
@@ -38,9 +38,24 @@ export const insertNewCategory = async (patternName, patternDescription) => {
 };
 
 export const deleteCategory = async (categoryId) => {
-  await pool.query("DELETE FROM cat_pattern WHERE cat_pattern_id = $1", [
-    categoryId,
-  ]);
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      "UPDATE cat SET cat_pattern_id = null WHERE cat_pattern_id = $1",
+      [categoryId],
+    );
+    await client.query("DELETE FROM cat_pattern WHERE cat_pattern_id = $1", [
+      categoryId,
+    ]);
+    client.query("COMMIT");
+  } catch (e) {
+    client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
 };
 
 export const updateCategory = async (newName, newDescription, categoryId) => {
