@@ -94,6 +94,7 @@ export const postCatForm = [
     const results = validationResult(req);
     if (!results.isEmpty()) {
       renderCatForm(res, "/cat/create", "Add a new Cat!", results.array());
+      return;
     }
     const {
       catName,
