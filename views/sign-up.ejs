@@ -7,14 +7,32 @@
   </head>
   <body>
     <h1>Create an account to access the site!</h1>
+     <% if(locals.errors) { %>
+       <% locals.errors.forEach(error=>{%>
+            <p><%=error.msg%></p>
+       <% })%>
+    <%}%>
     <form action="/sign-up" method="POST">
-      <label>First Name: <input type="text" name="firstName" /></label>
-      <label>Last Name: <input type="text" name="lastName" /></label>
-      <label>Email: <input type="text" name="email" /></label>
-      <label>Password: <input type="password" name="password" /></label>
-      <label
-        >Confirm Password: <input type="password" name="confirmPassword"
-      /></label>
+    <label>
+        First Name:
+        <input type="text" name="firstName" value="<%= previousValues.firstName || '' %>" />
+    </label>
+    <label>
+        Last Name:
+         <input type="text" name="lastName" value="<%= previousValues.lastName || '' %>" />
+    </label>
+    <label>
+        Email:
+        <input type="text" name="email" value="<%= previousValues.email || '' %>" />
+    </label>
+    <label>
+        Password: 
+        <input type="password" name="password" />
+    </label>
+    <label>
+        Confirm Password: 
+        <input type="password" name="confirmPassword"/>
+    </label>
       <button type="submit">Submit</button>
     </form>
   </body>

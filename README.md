@@ -42,7 +42,7 @@ install and set up the express sessions, cookies and stuff.
 
 creating a new category now links that category to a user and adds the timestamp with this pattern "MONTHWORD DAY YEAR 00:00 AM/PM"
 
-same for cats and make sure to take note that personality is changed to cat_description.
+same for cats and make sure to take note that personality is changed to cat_description and isAlive to is_alive. changed sex data type to cat_sex enum which is only 'male', 'female' or null
 
 Improve the design. for now the image should be a design included in the design with a placeholder.
 

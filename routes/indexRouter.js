@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { getSignUpForm } from "../controller/indexController.js";
+import { getSignUpForm, postSignUp } from "../controller/indexController.js";
 
 const indexRouter = Router();
 
-indexRouter.route("/sign-up").get(getSignUpForm);
+indexRouter.route("/sign-up").get(getSignUpForm).post(postSignUp);
 
 export default indexRouter;

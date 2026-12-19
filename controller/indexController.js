@@ -1,3 +1,61 @@
-export const getSignUpForm = (req, res, next) => {
-  res.render("sign-up");
+import { matchedData, validationResult, body } from "express-validator";
+import * as userQuery from "../db/userQueries.js";
+
+const signUpValidation = [
+  body("firstName").trim().notEmpty().withMessage("First Name is required"),
+  body("lastName").trim().notEmpty().withMessage("Last Name is required"),
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is Required")
+    .normalizeEmail()
+    .isEmail()
+    .withMessage("Email should be a proper Email")
+    .custom(async (value) => {
+      const user = await userQuery.findUserByEmail(value);
+      if (user) {
+        throw new Error("E-mail already in use");
+      }
+    }),
+  body("password")
+    .notEmpty()
+    .withMessage("Password is required")
+    .isLength({ min: 7 })
+    .withMessage("Password must be at least 7 characters")
+    .matches(/[A-Z]/)
+    .withMessage("Password must have at least 1 capital letter")
+    .matches(/[^A-Za-z0-9]/)
+    .withMessage("Password must have at least 1 symbol"),
+  body("confirmPassword")
+    .custom((value, { req }) => {
+      return value === req.body.password;
+    })
+    .withMessage("Passwords do not match"),
+];
+
+const renderSignUpForm = (res, errors = [], previousValues = {}) => {
+  res.render("sign-up", { errors, previousValues });
 };
+
+export const getSignUpForm = (req, res, next) => {
+  renderSignUpForm(res);
+};
+
+export const postSignUp = [
+  signUpValidation,
+  (req, res, next) => {
+    const results = validationResult(req);
+    console.log(results);
+    if (!results.isEmpty()) {
+      const previousValues = {
+        firstName: req.body.firstName,
+        lastName: req.body.lastName,
+        email: req.body.email,
+      };
+      renderSignUpForm(res, results.array(), previousValues);
+      return;
+    }
+    const { firstName, lastName, email } = matchedData(req);
+    console.log("Successful Sign up", firstName, lastName, email);
+  },
+];
