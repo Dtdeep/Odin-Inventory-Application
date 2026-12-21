@@ -25,7 +25,7 @@
     <p>Birth Date: <%=formatDate(parentCat.birth_date,"MMMM dd yyyy")%></p>
     <p>Sex: <%=parentCat.sex%></p>
     <p>Personality: <%=parentCat.personality%></p>
-    <p>mother: <%=parentCat.mother%></p>
+    <p>mother: <a href="/cat?catid=<%=parentCat.mother_id%>"><%=parentCat.mother%></a></p>
 
     <h1><%=locals.parentCat.cat_name%>'s Children:</h1>
     <% if(locals.getAllChild?.length > 0){%>
