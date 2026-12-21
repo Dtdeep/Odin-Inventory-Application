@@ -197,14 +197,7 @@ export const postEditCat = [
 ];
 
 export const deleteCat = async (req, res) => {
-  if (req.body.password === process.env.PASSWORD) {
-    console.log("right password! Deleting", req.body.catId);
-    await catQueries.deleteCat(req.body.catId);
-    console.log("Finished Deleting!");
-    res.redirect("/");
-    return;
-  }
-  console.log("wrong password! redirecting", req.body.catId);
-
-  res.redirect(`/cat?catid=${req.body.catId}`);
+  await catQueries.deleteCat(req.body.catId);
+  console.log("Finished Deleting!");
+  res.redirect("/");
 };
