@@ -22,6 +22,7 @@ do this first. The sign up form should have the following fields:
 4. password
 5. confirm password
 
+install and set up the express sessions, cookies and stuff.
 use custom validator for the both password
 and use native validations for 1-3
 
@@ -29,20 +30,20 @@ freshly created users should have their membershipStatus set to viewer.
 
 bcrypt the password
 
+"/log-in" get and post
+successful log-in goes to "/category"
+
+creating a new category now links that category to a user and adds the timestamp with this pattern "MONTHWORD DAY YEAR 00:00 AM/PM"
+
+same for cats and make sure to take note that personality is changed to cat_description and isAlive to is_alive. changed sex data type to cat_sex enum which is only 'male', 'female' or null
+
+\\\\\\\
+
 "/become-member" get and post
 this should only be a page where they input a secret passcode and submit it. If the secret passcode is correct then change the user's membership_status to "member"
 
 "/become-admin" get and post
 same as above, but this changes the user's membership_status to "admin"
-
-"/log-in" get and post
-successful log-in goes to "/category"
-
-install and set up the express sessions, cookies and stuff.
-
-creating a new category now links that category to a user and adds the timestamp with this pattern "MONTHWORD DAY YEAR 00:00 AM/PM"
-
-same for cats and make sure to take note that personality is changed to cat_description and isAlive to is_alive. changed sex data type to cat_sex enum which is only 'male', 'female' or null
 
 Improve the design. for now the image should be a design included in the design with a placeholder.
 

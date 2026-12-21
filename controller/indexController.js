@@ -65,3 +65,22 @@ export const postSignUp = [
 export const getLoginForm = async (req, res) => {
   res.render("login");
 };
+
+export const getMembershipForm = async (req, res) => {
+  res.render("bmember");
+};
+
+export const postMembershipForm = async (req, res) => {
+  const userId = req.user.user_id;
+  if (process.env.MEMBER_PASSWORD === req.body.memberPassword) {
+    await userQuery.updateToMember(userId);
+    res.render("messagePage", {
+      message:
+        "Successfully updated your membership status from 'viewer' to 'member'",
+    });
+    return;
+  }
+  res.render("messagePage", {
+    message: "Wrong Password",
+  });
+};

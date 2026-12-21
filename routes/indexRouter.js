@@ -3,6 +3,8 @@ import {
   getSignUpForm,
   postSignUp,
   getLoginForm,
+  getMembershipForm,
+  postMembershipForm,
 } from "../controller/indexController.js";
 import passport from "passport";
 
@@ -18,5 +20,10 @@ indexRouter
       successRedirect: "/category",
     }),
   );
+
+indexRouter
+  .route("/become-member")
+  .get(getMembershipForm)
+  .post(postMembershipForm);
 
 export default indexRouter;

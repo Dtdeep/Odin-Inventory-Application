@@ -22,3 +22,10 @@ export const insertNewUser = async (firstName, lastName, email, phashword) => {
     [firstName, lastName, email, phashword],
   );
 };
+
+export const updateToMember = async (userId) => {
+  await pool.query(
+    "UPDATE users SET membership_status = 'member' WHERE user_id = $1",
+    [userId],
+  );
+};
