@@ -41,6 +41,7 @@ export const getAllCategories = async (req, res) => {
     categories: allCategories,
     allCatsNoCategory,
     formatDate: format,
+    user: req.user,
   });
 };
 

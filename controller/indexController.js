@@ -59,6 +59,7 @@ export const postSignUp = [
     const phashword = await bcrypt.hash(password, 10);
     await userQuery.insertNewUser(firstName, lastName, email, phashword);
     console.log("Successful Sign up", firstName, lastName, email, phashword);
+    res.redirect("/login");
   },
 ];
 

@@ -24,10 +24,12 @@ export const isMember = async (req, res, next) => {
 
 export const ownedByUser = async (req, res, next) => {
   const catPatternIdParams = req.params.catpatternid;
+  const isAdmin = req.user.membership_status === "admin";
+
   console.log("checking", catPatternIdParams);
   try {
     const category = await categoryQuery.selectCategory(catPatternIdParams);
-    if (category.created_by === req.user.user_id) {
+    if (category.created_by === req.user.user_id || isAdmin) {
       next();
       return;
     }

@@ -54,3 +54,5 @@ member should be able to see everything and able to create a cat and category an
 admin can do everything + delete a category or cat.
 
 continue doing the specification based on the odin project
+
+I think i need two different authMiddleware one for deleting since it uses body() and one for updating since it uses params()
