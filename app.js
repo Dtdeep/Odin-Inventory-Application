@@ -7,6 +7,7 @@ import session from "express-session";
 import passport from "passport";
 import connectPgSimple from "connect-pg-simple";
 import pool from "./db/pool.js";
+import { isAuth } from "./controller/authMiddleware.js";
 
 const app = express();
 const PgSession = connectPgSimple(session);
@@ -42,8 +43,8 @@ app.get("/", (req, res) => {
   res.redirect("/category");
 });
 app.use("/", indexRouter);
-app.use("/category", categoryRouter);
-app.use("/cat", catRouter);
+app.use("/category", isAuth, categoryRouter);
+app.use("/cat", isAuth, catRouter);
 
 app.use((error, req, res, next) => {
   if (error) {

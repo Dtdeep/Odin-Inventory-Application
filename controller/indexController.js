@@ -1,6 +1,6 @@
 import { matchedData, validationResult, body } from "express-validator";
 import * as userQuery from "../db/userQueries.js";
-import bcrypt from "bcryptjs"
+import bcrypt from "bcryptjs";
 const signUpValidation = [
   body("firstName").trim().notEmpty().withMessage("First Name is required"),
   body("lastName").trim().notEmpty().withMessage("Last Name is required"),
@@ -55,11 +55,13 @@ export const postSignUp = [
       renderSignUpForm(res, results.array(), previousValues);
       return;
     }
-    const { firstName, lastName, email,password } = matchedData(req);
-    const phashword = await bcrypt.hash(password,10);
-    await userQuery.insertNewUser(firstName, lastName, email,phashword);
-    console.log("Successful Sign up", firstName, lastName, email,phashword);
+    const { firstName, lastName, email, password } = matchedData(req);
+    const phashword = await bcrypt.hash(password, 10);
+    await userQuery.insertNewUser(firstName, lastName, email, phashword);
+    console.log("Successful Sign up", firstName, lastName, email, phashword);
   },
 ];
 
-
+export const getLoginForm = async (req, res) => {
+  res.render("login");
+};
