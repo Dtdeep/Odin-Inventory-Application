@@ -12,7 +12,7 @@
     <a href="/cat/create">Add a new Cat</a>
     <% if(categories.length > 0){%>
        <% categories.forEach(category=>{ %>
-        <%- include("components/categoryCard",{category:category}) %>
+        <%- include("components/categoryCard",{category:category,formatDate:formatDate}) %>
         <%})%>
     <%}else{%>
         <h2>No Categories Yet. Add one</h2>
