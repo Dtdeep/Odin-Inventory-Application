@@ -2,14 +2,26 @@ import pool from "./pool.js";
 
 export const selectAllCategories = async () => {
   const { rows } = await pool.query(
-    "SELECT cp.*,u.user_name as created_by_name FROM cat_pattern as cp LEFT JOIN users AS u ON cp.created_by = u.user_id;",
+    `SELECT cp.*,u.user_name as created_by_name 
+    FROM cat_pattern as cp 
+    LEFT JOIN users AS u 
+    ON cp.created_by = u.user_id
+    `,
   );
   return rows;
 };
 
 export const selectAllCatsInCategory = async (catPatternId) => {
   const { rows } = await pool.query(
-    "SELECT c.*, cm.cat_name as mother FROM cat as c INNER JOIN cat_pattern as cp on c.cat_pattern_id = cp.cat_pattern_id left join cat as cm on cm.cat_id = c.mother_id where cp.cat_pattern_id = $1",
+    `SELECT c.*, cm.cat_name AS mother,u.user_name as created_by_name
+    FROM cat AS c 
+    INNER JOIN cat_pattern as cp 
+    ON c.cat_pattern_id = cp.cat_pattern_id 
+    LEFT JOIN cat AS cm 
+    ON cm.cat_id = c.mother_id 
+    LEFT JOIN users as u
+    ON c.created_by = u.user_id
+    WHERE cp.cat_pattern_id = $1`,
     [catPatternId],
   );
 
@@ -18,7 +30,13 @@ export const selectAllCatsInCategory = async (catPatternId) => {
 
 export const selectAllCatsWNoCategory = async () => {
   const { rows } = await pool.query(
-    "SELECT c.*,cm.cat_name AS mother FROM cat AS c LEFT JOIN cat AS cm on c.mother_id = cm.cat_id WHERE c.cat_pattern_id IS NULL",
+    `SELECT c.*,cm.cat_name AS mother,u.user_name as created_by_name 
+    FROM cat AS c 
+    LEFT JOIN cat AS cm 
+    ON c.mother_id = cm.cat_id  
+    LEFT JOIN users as u
+    ON c.created_by = u.user_id
+    WHERE c.cat_pattern_id IS NULL`,
   );
 
   return rows;

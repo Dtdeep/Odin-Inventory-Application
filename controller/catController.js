@@ -105,16 +105,8 @@ export const postCatForm = [
       categoryId,
       mother,
     } = matchedData(req);
-    console.log("SUBMITTING");
-    console.log(
-      catName,
-      birthDate,
-      sex,
-      isAlive,
-      personality,
-      categoryId,
-      mother,
-    );
+
+    const userId = req.user.user_id;
     await catQueries.insertNewCat(
       catName,
       birthDate,
@@ -123,6 +115,7 @@ export const postCatForm = [
       personality,
       categoryId,
       mother,
+      userId,
     );
     console.log("Inserting Done");
     res.redirect("/");

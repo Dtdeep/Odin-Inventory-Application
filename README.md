@@ -23,7 +23,7 @@ do this first. The sign up form should have the following fields:
 5. confirm password
 
 use custom validator for the both password
-and use existing validations for 1-3
+and use native validations for 1-3
 
 freshly created users should have their membershipStatus set to viewer.
 
@@ -48,7 +48,7 @@ Improve the design. for now the image should be a design included in the design 
 
 viewer should only be able to see the cats and categories, they cannot see who created the cats or category. They cannot create cats or category
 
-member should be able to see everything and able to create a cat and category and edit what they created.
+member should be able to see everything and able to create a cat and category and edit what they created only. If they didnt create it, they cannot edit or delete it except if they are admin.
 
 admin can do everything + delete a category or cat.
 
