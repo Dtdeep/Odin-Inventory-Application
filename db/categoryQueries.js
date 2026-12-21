@@ -1,7 +1,9 @@
 import pool from "./pool.js";
 
 export const selectAllCategories = async () => {
-  const { rows } = await pool.query("SELECT * FROM cat_pattern;");
+  const { rows } = await pool.query(
+    "SELECT cp.*,u.user_name as created_by_name FROM cat_pattern as cp LEFT JOIN users AS u ON cp.created_by = u.user_id;",
+  );
   return rows;
 };
 
@@ -30,10 +32,14 @@ export const selectCatPattern = async (catPatternId) => {
   return rows;
 };
 
-export const insertNewCategory = async (patternName, patternDescription) => {
+export const insertNewCategory = async (
+  patternName,
+  patternDescription,
+  createdbyId,
+) => {
   await pool.query(
-    "INSERT INTO cat_pattern(pattern_name,description) VALUES ($1,$2)",
-    [patternName, patternDescription],
+    "INSERT INTO cat_pattern(pattern_name,description,created_by) VALUES ($1,$2,$3)",
+    [patternName, patternDescription, createdbyId],
   );
 };
 

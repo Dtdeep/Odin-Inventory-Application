@@ -77,7 +77,7 @@ export const createCategory = [
   async (req, res) => {
     const errors = validationResult(req);
     const { patternName, patternDescription } = matchedData(req);
-
+    const userId = req.user.user_id;
     if (!errors.isEmpty()) {
       res.status(400).render("createCategoryForm", {
         patternName: patternName,
@@ -86,7 +86,11 @@ export const createCategory = [
       });
       return;
     }
-    await categoryQueries.insertNewCategory(patternName, patternDescription);
+    await categoryQueries.insertNewCategory(
+      patternName,
+      patternDescription,
+      userId,
+    );
     res.redirect("/");
   },
 ];
