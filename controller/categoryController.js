@@ -99,7 +99,7 @@ export const deleteCategory = async (req, res) => {
   const categoryIdToDelete = req.params.catpatternid;
   categoryQueries.deleteCategory(categoryIdToDelete);
   console.log("Success!");
-  res.sendStatus(204);
+  res.render("messagePage", { message: "Successfully deleted!" });
 };
 
 export const getEditCategoryForm = [

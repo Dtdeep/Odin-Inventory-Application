@@ -5,6 +5,7 @@ import {
   getLoginForm,
   getMembershipForm,
   postMembershipForm,
+  logoutUser,
 } from "../controller/indexController.js";
 import passport from "passport";
 
@@ -25,5 +26,7 @@ indexRouter
   .route("/become-member")
   .get(getMembershipForm)
   .post(postMembershipForm);
+
+indexRouter.get("/logout", logoutUser);
 
 export default indexRouter;

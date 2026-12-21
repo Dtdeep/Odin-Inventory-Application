@@ -84,3 +84,10 @@ export const postMembershipForm = async (req, res) => {
     message: "Wrong Password",
   });
 };
+
+export const logoutUser = async (req, res) => {
+  req.logout((error) => {
+    if (error) return next(error);
+    res.redirect("/login");
+  });
+};

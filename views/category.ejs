@@ -26,7 +26,14 @@
             method: "DELETE"
           });
 
-          if (res.ok) window.location.href = "/category";
+          if (res.ok) {
+            window.location.href = "/category";
+          } else {
+            const html = await res.text();
+            document.open();
+            document.write(html);
+            document.close();
+          }
         });
 </script>
   </body>

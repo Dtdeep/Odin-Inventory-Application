@@ -88,3 +88,11 @@ export const updateCategory = async (newName, newDescription, categoryId) => {
     [newName, newDescription, categoryId],
   );
 };
+
+export const selectCategory = async (patternId) => {
+  const { rows } = await pool.query(
+    "SELECT * FROM cat_pattern where cat_pattern_id = $1",
+    [patternId],
+  );
+  return rows[0];
+};
