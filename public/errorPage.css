@@ -1,0 +1,33 @@
+.error-page {
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.error-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 24rem);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border-top: 6px solid var(--color-surface-strong);
+}
+
+.error-title {
+  font-size: 1.6rem;
+}
+
+.error-button {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: 700 1rem var(--font-main);
+  text-align: center;
+}
+
+.error-button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
