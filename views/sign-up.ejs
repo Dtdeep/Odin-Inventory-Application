@@ -4,37 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/sign-up.css" />
   </head>
-  <body>
-    <h1>Create an account to access the site!</h1>
-     <% if(locals.errors) { %>
-       <% locals.errors.forEach(error=>{%>
+  <body class="signup-page">
+    <form class="signup-form" action="/sign-up" method="POST">
+      <h1 class="signup-title">Create an account to access the site!</h1>
+      <% if(locals.errors) { %>
+        <div class="signup-errors">
+          <% locals.errors.forEach(error=>{%>
             <p><%=error.msg%></p>
-       <% })%>
-    <%}%>
-    <form action="/sign-up" method="POST">
-    <label>
-        First Name:
-        <input type="text" name="firstName" value="<%= previousValues.firstName || '' %>" />
-    </label>
-    <label>
-        Last Name:
-         <input type="text" name="lastName" value="<%= previousValues.lastName || '' %>" />
-    </label>
-    <label>
-        Email:
-        <input type="text" name="email" value="<%= previousValues.email || '' %>" />
-    </label>
-    <label>
-        Password: 
-        <input type="password" name="password" />
-    </label>
-    <label>
-        Confirm Password: 
-        <input type="password" name="confirmPassword"/>
-    </label>
-      <button type="submit">Submit</button>
+          <% })%>
+        </div>
+      <%}%>
+      <label class="signup-label">
+        First Name
+        <input class="signup-input" type="text" name="firstName" value="<%= previousValues.firstName || '' %>" />
+      </label>
+      <label class="signup-label">
+        Last Name
+        <input class="signup-input" type="text" name="lastName" value="<%= previousValues.lastName || '' %>" />
+      </label>
+      <label class="signup-label">
+        Email
+        <input class="signup-input" type="text" name="email" value="<%= previousValues.email || '' %>" />
+      </label>
+      <label class="signup-label">
+        Password
+        <input class="signup-input" type="password" name="password" />
+      </label>
+      <label class="signup-label">
+        Confirm Password
+        <input class="signup-input" type="password" name="confirmPassword"/>
+      </label>
+      <button class="signup-button" type="submit">Submit</button>
+      <a class="signup-link" href="/login">Already have an account? Login</a>
     </form>
-    <a href="/login">Already have an account? Login</a>
   </body>
 </html>
