@@ -4,39 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%=title %></title>
+    <link rel="stylesheet" href="/globals.css">
+    <link rel="stylesheet" href="/index.css">
     <link rel="stylesheet" href="/categoryCard.css">
     <link rel="stylesheet" href="/catCard.css">
-    <link rel="stylesheet" href="/globals.css">
   </head>
   <body>
-    <p>You are logged in as <%=locals.user.user_name%> with a membership status of "<%=locals.user.membership_status%>"</p>
-    <a href="/logout">Logout</a>
-    <a href="/become-member">Become a Member!</a>
-    <a href="/become-admin">Become an Admin!</a>
-    <br>
-    <% if (locals.user.membership_status !== "viewer") { %>
-      <a href="/category/create">Create Category</a>
-      <a href="/cat/create">Add a new Cat</a>
-    <% } %>
+    <div class="index-bar">
+      <div class="index-wrap index-barContent">
+        <p>You are logged in as <%=locals.user.user_name%> with a membership status of "<%=locals.user.membership_status%>"</p>
+        <a class="index-barLink" href="/logout">Logout</a>
+      </div>
+    </div>
 
-    <h1><%=title %></h1>
+    <main class="index-wrap">
+      <header class="index-header">
+        <h1 class="index-title"><%=title %></h1>
+        <nav class="index-nav">
+          <a class="index-navLink" href="/become-member">Become a Member!</a>
+          <a class="index-navLink" href="/become-admin">Become an Admin!</a>
+          <% if (locals.user.membership_status !== "viewer") { %>
+            <a class="index-navLink" href="/category/create">Create Category</a>
+            <a class="index-navLink" href="/cat/create">Add a new Cat</a>
+          <% } %>
+        </nav>
+      </header>
 
+      <% if(categories.length > 0){%>
+        <div class="index-grid">
+          <% categories.forEach(category=>{ %>
+            <%- include("components/categoryCard",{category:category,formatDate:formatDate}) %>
+          <%})%>
+        </div>
+      <%}else{%>
+        <h2 class="index-empty">No Categories Yet. Add one</h2>
+      <% } %>
 
-    <% if(categories.length > 0){%>
-       <% categories.forEach(category=>{ %>
-        <%- include("components/categoryCard",{category:category,formatDate:formatDate}) %>
-        <%})%>
-    <%}else{%>
-        <h2>No Categories Yet. Add one</h2>
-   <% } %>
-
-   <h2>Cats with no category</h2>
-    <% if(locals.allCatsNoCategory?.length > 0){%>
-       <% allCatsNoCategory.forEach(cat=>{ %>
-        <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
-        <%})%>
-    <%}else{%>
-        <h3>No Cats without a Category!</h3>
-   <% } %>
+      <h2 class="index-subtitle">Cats with no category</h2>
+      <% if(locals.allCatsNoCategory?.length > 0){%>
+        <div class="index-grid">
+          <% allCatsNoCategory.forEach(cat=>{ %>
+            <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
+          <%})%>
+        </div>
+      <%}else{%>
+        <h3 class="index-empty">No Cats without a Category!</h3>
+      <% } %>
+    </main>
   </body>
 </html>
