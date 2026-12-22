@@ -1,0 +1,75 @@
+.edit-category-page {
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.edit-category-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 28rem);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border-top: 6px solid var(--color-surface-strong);
+}
+
+.edit-category-title {
+  font-size: 1.6rem;
+}
+
+.edit-category-errors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface-strong);
+  border-left: 4px solid var(--color-text);
+  font-size: 0.9rem;
+}
+
+.edit-category-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.edit-category-input,
+.edit-category-textarea,
+.edit-category-button {
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  font: 1rem var(--font-main);
+}
+
+.edit-category-input,
+.edit-category-textarea {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.edit-category-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.edit-category-input:focus-visible,
+.edit-category-textarea:focus-visible,
+.edit-category-button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.edit-category-button {
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-category-back {
+  align-self: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-decoration: underline;
+}

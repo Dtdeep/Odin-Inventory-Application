@@ -4,36 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Edit Category</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/editCategoryForm.css" />
   </head>
-  <body>
-    <h1>Hello I am the edit cateogory form page</h1>
-    <a href="/category/<%=locals.category.cat_pattern_id%>">
-      Go Back To Category
-    </a>
-     <% if(locals.errors) { %>
-       <% errors.forEach(error=>{%>
-            <p><%=error.msg%></p>
-       <% })%>
-    <%}%>
+  <body class="edit-category-page">
     <form
+      class="edit-category-form"
       action="/category/<%=locals.category.cat_pattern_id%>/edit"
       method="POST"
     >
-      <label for="patternName"
+      <h1 class="edit-category-title">Hello I am the edit cateogory form page</h1>
+      <% if(locals.errors) { %>
+        <div class="edit-category-errors">
+          <% errors.forEach(error=>{%>
+            <p><%=error.msg%></p>
+          <% })%>
+        </div>
+      <%}%>
+      <label class="edit-category-label" for="patternName"
         >Pattern Name:
         <input
+          class="edit-category-input"
           type="text"
           id="patternName"
           name="patternName"
           value="<%=locals.category.pattern_name%>"
       /></label>
-      <label for="patternDescription"
+      <label class="edit-category-label" for="patternDescription"
         >Pattern Description
-        <textarea name="patternDescription" id="patternDescription">
+        <textarea
+          class="edit-category-textarea"
+          name="patternDescription"
+          id="patternDescription"
+        >
        <%=locals.category.description%></textarea
         >
       </label>
-      <button id="submit-button" type="submit">Submit</button>
+      <button class="edit-category-button" id="submit-button" type="submit">Submit</button>
+      <a
+        class="edit-category-back"
+        href="/category/<%=locals.category.cat_pattern_id%>"
+      >
+        Go Back To Category
+      </a>
     </form>
   </body>
 </html>

@@ -1,0 +1,75 @@
+.create-category-page {
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+}
+
+.create-category-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 28rem);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border-top: 6px solid var(--color-surface-strong);
+}
+
+.create-category-title {
+  font-size: 1.6rem;
+}
+
+.create-category-errors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface-strong);
+  border-left: 4px solid var(--color-text);
+  font-size: 0.9rem;
+}
+
+.create-category-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.create-category-input,
+.create-category-textarea,
+.create-category-button {
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  font: 1rem var(--font-main);
+}
+
+.create-category-input,
+.create-category-textarea {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.create-category-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.create-category-input:focus-visible,
+.create-category-textarea:focus-visible,
+.create-category-button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.create-category-button {
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-category-back {
+  align-self: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-decoration: underline;
+}

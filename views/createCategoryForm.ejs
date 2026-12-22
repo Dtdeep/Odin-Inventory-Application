@@ -3,25 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Create Category</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/createCategoryForm.css" />
   </head>
-  <body>
-    <h1>Create A New Cat Pattern Category!</h1>
-    <a href="/">Go back to homepage</a><br />
-    <% if(locals.errors) { %>
-       <% errors.forEach(error=>{%>
-            <p><%=error.msg%></p>
-       <% })%>
-    <%}%>
-    <form action="/category/create" method="POST">
-      <label for="patternName"
-        >Pattern Name: <input type="text" id="patternName" name="patternName" value="<%=locals.patternName%>"
+  <body class="create-category-page">
+    <form
+      class="create-category-form"
+      action="/category/create"
+      method="POST"
+    >
+      <h1 class="create-category-title">Create A New Cat Pattern Category!</h1>
+      <% if (locals.errors) { %>
+        <div class="create-category-errors">
+          <% errors.forEach(error => { %>
+            <p><%= error.msg %></p>
+          <% }) %>
+        </div>
+      <% } %>
+      <label class="create-category-label" for="patternName"
+        >Pattern Name<input
+          class="create-category-input"
+          type="text"
+          id="patternName"
+          name="patternName"
+          value="<%= locals.patternName %>"
       /></label>
-      <label for="patternDescription"
+      <label class="create-category-label" for="patternDescription"
         >Pattern Description
-        <textarea name="patternDescription" id="patternDescription" > <%=locals.patternDescription%></textarea>
+        <textarea
+          class="create-category-textarea"
+          name="patternDescription"
+          id="patternDescription"
+        ><%= locals.patternDescription %></textarea>
       </label>
-      <button type="submit">Submit</button>
+      <button class="create-category-button" type="submit">Submit</button>
+      <a class="create-category-back" href="/">Go back to homepage</a>
     </form>
   </body>
 </html>
