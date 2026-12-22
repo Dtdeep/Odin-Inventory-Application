@@ -2,7 +2,7 @@
   <img class="catCard-image" src="/cat.svg" alt="">
   <div class="catCard-body">
     <h3 class="catCard-name">Name: <%= cat.cat_name %></h3>
-    <p class="catCard-info">Birth Date: <%=formatDate(cat.birth_date,"MMMM dd yyyy")%></p>
+    <p class="catCard-info">Birth Date: <%= cat.birth_date ? formatDate(cat.birth_date, "MMMM dd yyyy") : "Unknown" %></p>    
     <p class="catCard-info">Sex: <%=cat.sex%></p>
     <p class="catCard-info">Mother: <%=cat.mother%></p>
     <p class="catCard-info">Personality: <%=cat.personality%></p>

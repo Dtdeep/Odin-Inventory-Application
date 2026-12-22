@@ -39,8 +39,7 @@
         <img class="catDetails-image" src="/cat.svg" alt="">
         <div class="catDetails-info">
           <h2 class="catDetails-name">Name: <%=locals.parentCat.cat_name%></h2>
-          <p class="catDetails-row">Birth Date: <%=formatDate(parentCat.birth_date,"MMMM dd yyyy")%></p>
-          <p class="catDetails-row">Sex: <%=parentCat.sex%></p>
+          <p class="catDetails-row">Birth Date: <%= parentCat.birth_date ? formatDate(parentCat.birth_date, "MMMM dd yyyy") : "Unknown" %></p>          <p class="catDetails-row">Sex: <%=parentCat.sex%></p>
           <p class="catDetails-row">Personality: <%=parentCat.personality%></p>
           <p class="catDetails-row">mother: <a class="catDetails-mother" href="/cat?catid=<%=parentCat.mother_id%>"><%=parentCat.mother%></a></p>
         </div>
