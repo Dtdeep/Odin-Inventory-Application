@@ -73,7 +73,10 @@ export const getMembershipForm = async (req, res) => {
 
 export const postMembershipForm = async (req, res) => {
   const userId = req.user.user_id;
-  if (process.env.MEMBER_PASSWORD === req.body.memberPassword) {
+  if (
+    process.env.MEMBER_PASSWORD === req.body.memberPassword &&
+    req.user.membership_status === "viewer"
+  ) {
     await userQuery.updateToMember(userId);
     res.render("messagePage", {
       message:
@@ -82,7 +85,7 @@ export const postMembershipForm = async (req, res) => {
     return;
   }
   res.render("messagePage", {
-    message: "Wrong Member Password",
+    message: "Wrong Member Password or you are already a member or an Admin",
   });
 };
 
