@@ -4,9 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Message</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/messagePage.css" />
   </head>
-  <body>
-    <h1><%=message%></h1>
-    <a href="/">Go back to homepage</a>
+  <body class="message-page">
+    <main class="message-card">
+      <h1 class="message-title"><%=message%></h1>
+      <a class="message-button" href="/">Go back to homepage</a>
+    </main>
   </body>
 </html>
