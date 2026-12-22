@@ -82,7 +82,7 @@ export const postMembershipForm = async (req, res) => {
     return;
   }
   res.render("messagePage", {
-    message: "Wrong Password",
+    message: "Wrong Member Password",
   });
 };
 
@@ -90,5 +90,28 @@ export const logoutUser = async (req, res) => {
   req.logout((error) => {
     if (error) return next(error);
     res.redirect("/login");
+  });
+};
+
+export const getAdminForm = async (req, res) => {
+  res.render("badmin");
+};
+
+export const postAdminForm = async (req, res) => {
+  const userId = req.user.user_id;
+  if (
+    process.env.ADMIN_PASSWORD === req.body.adminPassword &&
+    req.user.membership_status == "member"
+  ) {
+    await userQuery.updateToAdmin(userId);
+    res.render("messagePage", {
+      message:
+        "Successfully updated your membership status from 'member' to 'admin'",
+    });
+    return;
+  }
+  res.render("messagePage", {
+    message:
+      "Wrong Admin Password or you are already an admin or you are only a viewer (become a member first)",
   });
 };

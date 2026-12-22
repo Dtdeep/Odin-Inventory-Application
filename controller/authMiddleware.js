@@ -1,4 +1,5 @@
 import * as categoryQuery from "../db/categoryQueries.js";
+import * as catQuery from "../db/catQueries.js";
 export const isAuth = async (req, res, next) => {
   if (req.isAuthenticated()) {
     next();
@@ -22,7 +23,7 @@ export const isMember = async (req, res, next) => {
   }
 };
 
-export const ownedByUser = async (req, res, next) => {
+export const patternOwnedByUser = async (req, res, next) => {
   const catPatternIdParams = req.params.catpatternid;
   const isAdmin = req.user.membership_status === "admin";
 
@@ -38,5 +39,24 @@ export const ownedByUser = async (req, res, next) => {
     });
   } catch (e) {
     next(e);
+  }
+};
+
+export const catOwnedByUser = async (req, res, next) => {
+  const catIdParams = req.params.catid;
+  const isAdmin = req.user.membership_status === "admin";
+
+  console.log(catIdParams, "checking this cat");
+  try {
+    const cat = await catQuery.selectSpecificCat(catIdParams);
+    if (cat.created_by === req.user.user_id || isAdmin) {
+      next();
+      return;
+    }
+    res.status(403).render("errorPage", {
+      error: "Unauthorized! You can only Edit or Delete cats you created",
+    });
+  } catch (error) {
+    next(error);
   }
 };

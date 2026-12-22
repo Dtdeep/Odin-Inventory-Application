@@ -29,3 +29,10 @@ export const updateToMember = async (userId) => {
     [userId],
   );
 };
+
+export const updateToAdmin = async (userId) => {
+  await pool.query(
+    "UPDATE users SET membership_status = 'admin' WHERE user_id = $1",
+    [userId],
+  );
+};

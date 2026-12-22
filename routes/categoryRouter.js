@@ -1,6 +1,6 @@
 import { Router } from "express";
 import * as categoryController from "../controller/categoryController.js";
-import { isMember, ownedByUser } from "../controller/authMiddleware.js";
+import { isMember, patternOwnedByUser } from "../controller/authMiddleware.js";
 const categoryRouter = new Router();
 
 categoryRouter.get("/", categoryController.getAllCategories);
@@ -13,11 +13,11 @@ categoryRouter
 categoryRouter
   .route("/:catpatternid")
   .get(categoryController.getAllCatsInCategory)
-  .delete(isMember, ownedByUser, categoryController.deleteCategory);
+  .delete(isMember, patternOwnedByUser, categoryController.deleteCategory);
 
 categoryRouter
   .route("/:catpatternid/edit")
-  .get(isMember, categoryController.getEditCategoryForm)
-  .post(isMember, ownedByUser, categoryController.updateACategory);
+  .get(isMember, patternOwnedByUser, categoryController.getEditCategoryForm)
+  .post(isMember, patternOwnedByUser, categoryController.updateACategory);
 
 export default categoryRouter;
