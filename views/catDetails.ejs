@@ -4,39 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cat Full Details</title>
+    <link rel="stylesheet" href="/globals.css">
+    <link rel="stylesheet" href="/catDetails.css">
     <link rel="stylesheet" href="/catCard.css">
   </head>
   <body>
-    <a href="/category">Go Back To Homepage</a> <br />
-    <% if (locals.user.membership_status !== "viewer" && locals.user.user_id === locals.parentCat.created_by || locals.user.membership_status === "admin") { %>
-      <a href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
-      <button command="show-modal" commandfor="my-dialog">Delete Cat</button>
-    <% } %>
-    <dialog id="my-dialog">
-      <form action="cat/<%=locals.parentCat.cat_id%>/delete" method="POST">
-        <input type="text" hidden name="catId" value="<%=locals.parentCat.cat_id%>">
-        <p>Are you sure you want to delete? Deleting will remove this cat as a parent from other cats</p>
-        <button type="submit">Delete</button>
-      </form>
-      <button commandfor="my-dialog" command="close">Cancel</button>
-    </dialog>
-    
+    <div class="catDetails-bar">
+      <div class="catDetails-wrap">
+        <a class="catDetails-back" href="/category">Go Back To Homepage</a>
+      </div>
+    </div>
 
-    <h1>Cat Full Details</h1>
-    <h2>Name: <%=locals.parentCat.cat_name%></h2>
-    <p>Birth Date: <%=formatDate(parentCat.birth_date,"MMMM dd yyyy")%></p>
-    <p>Sex: <%=parentCat.sex%></p>
-    <p>Personality: <%=parentCat.personality%></p>
-    <p>mother: <a href="/cat?catid=<%=parentCat.mother_id%>"><%=parentCat.mother%></a></p>
+    <main class="catDetails-wrap">
+      <header class="catDetails-header">
+        <h1 class="catDetails-title">Cat Full Details</h1>
+        <% if (locals.user.membership_status !== "viewer" && locals.user.user_id === locals.parentCat.created_by || locals.user.membership_status === "admin") { %>
+          <div class="catDetails-actions">
+            <a class="catDetails-button" href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
+            <button class="catDetails-button catDetails-danger" command="show-modal" commandfor="my-dialog">Delete Cat</button>
+          </div>
+        <% } %>
+      </header>
 
-    <h1><%=locals.parentCat.cat_name%>'s Children:</h1>
-    <% if(locals.getAllChild?.length > 0){%>
-       <% getAllChild.forEach(cat=>{ %>
-        <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
-        <%})%>
-    <%}else{%>
-        <h2>Either this cat has no children or wasnt added one</h2>
-   <% } %>
+      <dialog class="catDetails-dialog" id="my-dialog">
+        <form action="cat/<%=locals.parentCat.cat_id%>/delete" method="POST">
+          <input type="text" hidden name="catId" value="<%=locals.parentCat.cat_id%>">
+          <p class="catDetails-warning">Are you sure you want to delete? Deleting will remove this cat as a parent from other cats</p>
+          <button class="catDetails-button catDetails-danger" type="submit">Delete</button>
+        </form>
+        <button class="catDetails-button catDetails-cancel" commandfor="my-dialog" command="close">Cancel</button>
+      </dialog>
+
+      <section class="catDetails-profile">
+        <img class="catDetails-image" src="/cat.svg" alt="">
+        <div class="catDetails-info">
+          <h2 class="catDetails-name">Name: <%=locals.parentCat.cat_name%></h2>
+          <p class="catDetails-row">Birth Date: <%=formatDate(parentCat.birth_date,"MMMM dd yyyy")%></p>
+          <p class="catDetails-row">Sex: <%=parentCat.sex%></p>
+          <p class="catDetails-row">Personality: <%=parentCat.personality%></p>
+          <p class="catDetails-row">mother: <a class="catDetails-mother" href="/cat?catid=<%=parentCat.mother_id%>"><%=parentCat.mother%></a></p>
+        </div>
+      </section>
+
+      <h1 class="catDetails-subtitle"><%=locals.parentCat.cat_name%>'s Children:</h1>
+      <% if(locals.getAllChild?.length > 0){%>
+        <div class="catDetails-grid">
+          <% getAllChild.forEach(cat=>{ %>
+            <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
+          <%})%>
+        </div>
+      <%}else{%>
+        <h2 class="catDetails-empty">Either this cat has no children or wasnt added one</h2>
+      <% } %>
+    </main>
   </body>
 </html>
-

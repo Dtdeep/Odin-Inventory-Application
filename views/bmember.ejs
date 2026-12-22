@@ -4,13 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Be A Member</title>
+    <link rel="stylesheet" href="/globals.css">
+    <link rel="stylesheet" href="/bmember.css">
   </head>
-  <body>
-    <form action="/become-member" method="POST">
-      <h1>Type the correct password to become a member!</h1>
-      <label>Password<input type="password" name="memberPassword" /></label>
-      <button type="submit">Submit</button>
-      <a href="/">go back to homepage</a>
+  <body class="bmember-page">
+    <form class="bmember-form" action="/become-member" method="POST">
+      <h1 class="bmember-title">Type the correct password to become a member!</h1>
+      <label class="bmember-label">Password<input class="bmember-input" type="password" name="memberPassword" /></label>
+      <button class="bmember-button" type="submit">Submit</button>
+      <a class="bmember-back" href="/">go back to homepage</a>
     </form>
   </body>
 </html>
