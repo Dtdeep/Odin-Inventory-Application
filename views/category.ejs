@@ -4,43 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= category[0].pattern_name %></title>
-    <link rel="stylesheet" href="/catCard.css">
     <link rel="stylesheet" href="/globals.css">
-
+    <link rel="stylesheet" href="/category.css">
+    <link rel="stylesheet" href="/catCard.css">
   </head>
   <body>
-    <h1><%= category[0].pattern_name %></h1>
-    <a href="/">Go back to homepage</a><br>
-    <% if (locals.user.membership_status !== "viewer" && locals.user.user_id === locals.category[0].created_by || locals.user.membership_status === "admin") { %>
-      <a href="/category/<%=category[0].cat_pattern_id%>/edit">Edit Category</a> <br>
-      <button id="deleteBtn">Delete Category</button>
-    <%}%>
+    <div class="category-bar">
+      <div class="category-wrap">
+        <a class="category-back" href="/">Go back to homepage</a>
+      </div>
+    </div>
+
+    <main class="category-wrap">
+      <header class="category-header">
+        <h1 class="category-title"><%= category[0].pattern_name %></h1>
+        <% if (locals.user.membership_status !== "viewer" && locals.user.user_id === locals.category[0].created_by || locals.user.membership_status === "admin") { %>
+          <div class="category-actions">
+            <a class="category-button" href="/category/<%=category[0].cat_pattern_id%>/edit">Edit Category</a>
+            <button type="button" class="category-button category-delete" id="deleteBtn">Delete Category</button>
+          </div>
+        <%}%>
+      </header>
 
       <% if(allCatsInCategory.length > 0){%>
-       <% allCatsInCategory.forEach(cat=>{ %>
-        <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
-        <%})%>
-    <%}else{%>
-        <h2>No Cats Yet. Add one</h2>
-   <% } %>
-     <script>
-        document.getElementById('deleteBtn').addEventListener("click", async () => {
-          const ok = confirm("Are you sure you want to delete? Deleting will move all the cats in this category to no category.");
-          if (!ok) return;
+        <div class="category-grid">
+          <% allCatsInCategory.forEach(cat=>{ %>
+            <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>
+          <%})%>
+        </div>
+      <%}else{%>
+        <h2 class="category-empty">No Cats Yet. Add one</h2>
+      <% } %>
+    </main>
 
-          const res = await fetch("/category/<%= category[0].cat_pattern_id %>", {
-            method: "DELETE"
-          });
+    <script>
+      document.getElementById('deleteBtn')?.addEventListener("click", async () => {
+        const ok = confirm("Are you sure you want to delete? Deleting will move all the cats in this category to no category.");
+        if (!ok) return;
 
-          if (res.ok) {
-            window.location.href = "/category";
-          } else {
-            const html = await res.text();
-            document.open();
-            document.write(html);
-            document.close();
-          }
+        const res = await fetch("/category/<%= category[0].cat_pattern_id %>", {
+          method: "DELETE"
         });
-</script>
+
+        if (res.ok) {
+          window.location.href = "/category";
+        } else {
+          const html = await res.text();
+          document.open();
+          document.write(html);
+          document.close();
+        }
+      });
+    </script>
   </body>
 </html>
