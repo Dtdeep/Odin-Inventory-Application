@@ -55,7 +55,7 @@ export const getAllDetailsCat = [
     console.table(getAllChild);
 
     res.render("catDetails", {
-      parentCat: specificCat[0],
+      parentCat: specificCat,
       formatDate: format,
       getAllChild,
       user: req.user,
@@ -129,8 +129,8 @@ export const getEditCatForm = async (req, res) => {
   const currentCatValues = await catQueries.selectSpecificCat(catId);
 
   if (currentCatValues.length > 0 && currentCatValues[0].birth_date) {
-    currentCatValues[0].birth_date = format(
-      currentCatValues[0].birth_date,
+    currentCatValues.birth_date = format(
+      currentCatValues.birth_date,
       "yyyy-MM-dd",
     );
   }
@@ -138,7 +138,7 @@ export const getEditCatForm = async (req, res) => {
   renderCatForm(
     res,
     `/cat/${catId}/update`,
-    `Edit Cat Detail for ${currentCatValues[0].cat_name}`,
+    `Edit Cat Detail for ${currentCatValues.cat_name}`,
     [],
     currentCatValues[0],
   );
@@ -148,7 +148,7 @@ export const postEditCat = [
   validateCatForm,
   async (req, res) => {
     const catId = req.params.catid;
-    const [cat] = await catQueries.selectSpecificCat(catId);
+    const cat = await catQueries.selectSpecificCat(catId);
 
     const results = validationResult(req);
     if (!results.isEmpty()) {

@@ -9,11 +9,11 @@
   <body>
     <h1><%= category[0].pattern_name %></h1>
     <a href="/">Go back to homepage</a><br>
-    <% if (locals.user.membership_status !== "viewer") { %>
+    <% if (locals.user.membership_status !== "viewer" && locals.user.user_id === locals.category[0].created_by || locals.user.membership_status === "admin") { %>
       <a href="/category/<%=category[0].cat_pattern_id%>/edit">Edit Category</a> <br>
       <button id="deleteBtn">Delete Category</button>
     <%}%>
-    
+
       <% if(allCatsInCategory.length > 0){%>
        <% allCatsInCategory.forEach(cat=>{ %>
         <%- include("components/catCard",{cat:cat,formatDate:formatDate}) %>

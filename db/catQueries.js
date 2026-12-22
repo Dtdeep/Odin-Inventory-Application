@@ -7,7 +7,7 @@ export const selectSpecificCat = async (catId) => {
     [catId],
   );
 
-  return rows;
+  return rows[0];
 };
 
 export const selectAllCatChild = async (motherId) => {

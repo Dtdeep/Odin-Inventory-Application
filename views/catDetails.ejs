@@ -8,7 +8,7 @@
   </head>
   <body>
     <a href="/category">Go Back To Homepage</a> <br />
-    <% if (locals.user.membership_status !== "viewer") { %>
+    <% if (locals.user.membership_status !== "viewer" && locals.user.user_id === locals.parentCat.created_by || locals.user.membership_status === "admin") { %>
       <a href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
       <button command="show-modal" commandfor="my-dialog">Delete Cat</button>
     <% } %>

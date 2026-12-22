@@ -53,6 +53,7 @@ export const catOwnedByUser = async (req, res, next) => {
       next();
       return;
     }
+
     res.status(403).render("errorPage", {
       error: "Unauthorized! You can only Edit or Delete cats you created",
     });
