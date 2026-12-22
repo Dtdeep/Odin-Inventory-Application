@@ -4,24 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/login.css" />
   </head>
-  <body>
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
-      </head>
-      <body>
-        <h1>Login</h1>
-        <form action="/login" method="POST">
-          <label>Email: <input type="text" name="username" /></label>
-          <label>Password: <input type="password" name="password" /></label>
-          <button type="submit">Submit</button>
-        </form>
-        <a href="/sign-up">Dont have an account yet? Sign up</a>
-      </body>
-    </html>
+  <body class="login-page">
+    <form class="login-form" action="/login" method="POST">
+      <h1 class="login-title">Login</h1>
+      <label class="login-label"
+        >Email<input class="login-input" type="text" name="username"
+      /></label>
+      <label class="login-label"
+        >Password<input class="login-input" type="password" name="password"
+      /></label>
+      <button class="login-button" type="submit">Submit</button>
+      <a class="login-link" href="/sign-up">Dont have an account yet? Sign up</a>
+    </form>
   </body>
 </html>
