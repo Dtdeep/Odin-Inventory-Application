@@ -1,8 +1,8 @@
-<a class="categoryCard" href="/category/<%=category.cat_pattern_id%>">
-  <h3 class="categoryCard-header"><%=category.pattern_name%></h3>
+<a class="categoryCard-link" href="/category/<%=category.cat_pattern_id%>">
+  <h3 class="categoryCard-title"><%=category.pattern_name%></h3>
   <p class="categoryCard-description"><%=category.description%></p>
-  <p class="categoryCard-meta">Created by <%=category.created_by_name%></p>
-  <p class="categoryCard-meta">
-    Created <%=formatDate(category.time_created,"MMMM d, yyyy h:mmaaa")%>
+  <p class="categoryCard-author">Created By: <%=category.created_by_name%></p>
+  <p class="categoryCard-date">
+    Created At: <%=formatDate(category.time_created,"MMMM d, yyyy h:mmaaa")%>
   </p>
 </a>

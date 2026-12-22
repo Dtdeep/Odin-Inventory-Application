@@ -1,26 +1,12 @@
-<%
-  const isAlive = cat.isalive; // see note below
-  const born = formatDate(cat.birth_date, "MMMM dd yyyy");
-  const added = formatDate(cat.time_created, "MMMM d, yyyy h:mmaaa");
-  const sex = cat.sex || "Not specified";
-  const mother = cat.mother || "Not specified";
-  const personality = cat.personality || "Not specified";
-%>
-
-<a href="/cat?catid=<%= cat.cat_id %>" class="catCard <%= isAlive ? 'catCard-alive' : 'catCard-deceased' %>">
-  <img class="catCard-image" src="/cat.jpg" alt="<%= cat.cat_name %>" />
-
-  <div class="catCard-content">
-    <div class="catCard-heading">
-      <h3 class="catCard-name"><%= cat.cat_name %></h3>
-      <span class="catCard-status"><%= cat.isalive === false ? "In memory" : "Alive" %></span>
-    </div>
-
-    <p class="catCard-detail"><span class="catCard-label">Born</span> <%= born %></p>
-    <p class="catCard-detail"><span class="catCard-label">Sex</span> <%= sex %></p>
-    <p class="catCard-detail"><span class="catCard-label">Mother</span> <%= mother %></p>
-    <p class="catCard-detail"><span class="catCard-label">Personality</span> <%= personality %></p>
-
-    <p class="catCard-meta">Added by <%= cat.created_by_name %> · <%= added %></p>
+<a href="/cat?catid=<%=cat.cat_id%>" class="catCard-link <%= (cat.isalive ?? true) ? 'catCard-alive' : 'catCard-heaven' %>">
+  <img class="catCard-image" src="/cat.svg" alt="">
+  <div class="catCard-body">
+    <h3 class="catCard-name">Name: <%= cat.cat_name %></h3>
+    <p class="catCard-info">Birth Date: <%=formatDate(cat.birth_date,"MMMM dd yyyy")%></p>
+    <p class="catCard-info">Sex: <%=cat.sex%></p>
+    <p class="catCard-info">Mother: <%=cat.mother%></p>
+    <p class="catCard-info">Personality: <%=cat.personality%></p>
+    <p class="catCard-meta catCard-author">Created By: <%=cat.created_by_name%></p>
+    <p class="catCard-meta">Created At: <%=formatDate(cat.time_created,"MMMM d, yyyy h:mmaaa")%></p>
   </div>
 </a>
