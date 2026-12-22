@@ -1,14 +1,26 @@
-<a href="/cat?catid=<%=cat.cat_id%>" class="<%=cat.isalive%>">
-  <!-- >should have different design for alive cats and cats that already went toheaven -->
-  <h3>Name: <%= cat.cat_name %></h3>
-  <p>Birth Date: <%=formatDate(cat.birth_date,"MMMM dd yyyy")%></p>
-  <!-- >use some sort of date library to render this thing properly-->
+<%
+  const isAlive = cat.isalive; // see note below
+  const born = formatDate(cat.birth_date, "MMMM dd yyyy");
+  const added = formatDate(cat.time_created, "MMMM d, yyyy h:mmaaa");
+  const sex = cat.sex || "Not specified";
+  const mother = cat.mother || "Not specified";
+  const personality = cat.personality || "Not specified";
+%>
 
-  <p>Sex: <%=cat.sex%></p>
+<a href="/cat?catid=<%= cat.cat_id %>" class="catCard <%= isAlive ? 'catCard-alive' : 'catCard-deceased' %>">
+  <img class="catCard-image" src="/cat.jpg" alt="<%= cat.cat_name %>" />
 
-  <p>Mother: <%=cat.mother%></p>
-  <p>Personality: <%=cat.personality%></p>
+  <div class="catCard-content">
+    <div class="catCard-heading">
+      <h3 class="catCard-name"><%= cat.cat_name %></h3>
+      <span class="catCard-status"><%= cat.isalive === false ? "In memory" : "Alive" %></span>
+    </div>
 
-  <p>Created By: <%=cat.created_by_name%></p>
-  <p>Created At: <%=formatDate(cat.time_created,"MMMM d, yyyy h:mmaaa")%></p>
+    <p class="catCard-detail"><span class="catCard-label">Born</span> <%= born %></p>
+    <p class="catCard-detail"><span class="catCard-label">Sex</span> <%= sex %></p>
+    <p class="catCard-detail"><span class="catCard-label">Mother</span> <%= mother %></p>
+    <p class="catCard-detail"><span class="catCard-label">Personality</span> <%= personality %></p>
+
+    <p class="catCard-meta">Added by <%= cat.created_by_name %> · <%= added %></p>
+  </div>
 </a>

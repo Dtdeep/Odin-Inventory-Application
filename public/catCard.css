@@ -1,0 +1,130 @@
+.catCard {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  max-width: 38rem;
+  margin: 1rem 0;
+  padding: 0.75rem;
+  color: #26323a;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e2e7e8;
+  border-left: 4px solid #83a997;
+  border-radius: 0.65rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.catCard-deceased {
+  border-left-color: #aab0b5;
+  background: #f8f9f9;
+}
+
+.catCard:hover {
+  border-top-color: #c4d0cd;
+  border-right-color: #c4d0cd;
+  border-bottom-color: #c4d0cd;
+  box-shadow: 0 0.35rem 1rem rgb(30 45 60 / 8%);
+  transform: translateY(-2px);
+}
+
+.catCard:focus-visible {
+  outline: 3px solid #8bb8df;
+  outline-offset: 3px;
+}
+
+.catCard-image {
+  width: 8rem;
+  min-height: 8rem;
+  align-self: center;
+  object-fit: cover;
+  border-radius: 0.45rem;
+}
+
+.catCard-deceased .catCard-image {
+  filter: saturate(0.65);
+}
+
+.catCard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+}
+
+.catCard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.catCard-name {
+  margin: 0;
+  color: #244b3a;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.catCard-deceased .catCard-name {
+  color: #4c555b;
+}
+
+.catCard-status {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  color: #39624f;
+  font-size: 0.75rem;
+  background: #edf5f0;
+  border-radius: 999px;
+}
+
+.catCard-deceased .catCard-status {
+  color: #626a70;
+  background: #eceeef;
+}
+
+.catCard-detail {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.35rem 0;
+  color: #4f5c63;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.catCard-label {
+  flex-shrink: 0;
+  color: #77838a;
+}
+
+.catCard-meta {
+  margin: 0.9rem 0 0;
+  color: #7a858b;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .catCard {
+    gap: 0.75rem;
+  }
+
+  .catCard-image {
+    width: 5.5rem;
+    min-height: 5.5rem;
+  }
+
+  .catCard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catCard {
+    transition: none;
+  }
+}

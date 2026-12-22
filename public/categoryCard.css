@@ -1,0 +1,51 @@
+.categoryCard {
+  display: block;
+  max-width: 34rem;
+  margin: 1rem 0;
+  padding: 1.25rem 1.5rem;
+  color: #252a31;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e2e6ea;
+  border-radius: 0.6rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.categoryCard:hover {
+  border-color: #b8c5d1;
+  box-shadow: 0 0.35rem 1rem rgb(30 45 60 / 8%);
+  transform: translateY(-2px);
+}
+
+.categoryCard:focus-visible {
+  outline: 3px solid #8bb8df;
+  outline-offset: 3px;
+}
+
+.categoryCard-header {
+  margin: 0 0 0.6rem;
+  color: #183b56;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.categoryCard-description {
+  margin: 0 0 1rem;
+  color: #4c5661;
+  line-height: 1.5;
+}
+
+.categoryCard-meta {
+  margin: 0.35rem 0 0;
+  color: #697582;
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryCard {
+    transition: none;
+  }
+}
