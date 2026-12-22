@@ -58,6 +58,7 @@ export const getAllDetailsCat = [
       parentCat: specificCat[0],
       formatDate: format,
       getAllChild,
+      user: req.user,
     });
   },
 ];

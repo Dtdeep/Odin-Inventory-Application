@@ -13,9 +13,13 @@
     <a href="/become-member">Become a Member!</a>
     <a href="/become-admin">Become an Admin!</a>
     <br>
-    <a href="/category/create">Create Category</a>
-    <a href="/cat/create">Add a new Cat</a>
+    <% if (locals.user.membership_status !== "viewer") { %>
+      <a href="/category/create">Create Category</a>
+      <a href="/cat/create">Add a new Cat</a>
+    <% } %>
+
     <h1><%=title %></h1>
+
 
     <% if(categories.length > 0){%>
        <% categories.forEach(category=>{ %>

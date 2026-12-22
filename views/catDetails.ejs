@@ -8,11 +8,10 @@
   </head>
   <body>
     <a href="/category">Go Back To Homepage</a> <br />
-    <a href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
-
-
-    <button command="show-modal" commandfor="my-dialog">Delete Cat</button>
-
+    <% if (locals.user.membership_status !== "viewer") { %>
+      <a href="cat/<%=locals.parentCat.cat_id%>/update">Edit Cat Details</a>
+      <button command="show-modal" commandfor="my-dialog">Delete Cat</button>
+    <% } %>
     <dialog id="my-dialog">
       <form action="cat/<%=locals.parentCat.cat_id%>/delete" method="POST">
         <input type="text" hidden name="catId" value="<%=locals.parentCat.cat_id%>">

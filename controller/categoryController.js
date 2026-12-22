@@ -65,6 +65,7 @@ export const getAllCatsInCategory = [
       category: category,
       allCatsInCategory: allCatsInCategory,
       formatDate: format,
+      user: req.user,
     });
   },
 ];
