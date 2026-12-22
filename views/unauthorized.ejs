@@ -4,9 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Error</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/unauthorized.css" />
   </head>
-  <body>
-    <h1><%=error%></h1>
-    <a href="/login">login</a>
+  <body class="unauthorized-page">
+    <main class="unauthorized-card">
+      <h1 class="unauthorized-title"><%=error%></h1>
+      <a class="unauthorized-button" href="/login">login</a>
+    </main>
   </body>
 </html>
