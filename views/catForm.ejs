@@ -4,46 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="/globals.css" />
+    <link rel="stylesheet" href="/catForm.css" />
   </head>
-  <body>
-    <h1><%=locals.title%></h1>
-    <a href="/category">Go Back To Home</a>
-     <% if(locals.errors) { %>
-       <% locals.errors.forEach(error=>{%>
+  <body class="cat-form-page">
+    <form class="cat-form" action="<%=locals.action%>" method="POST">
+      <h1 class="cat-form-title"><%=locals.title%></h1>
+      <p class="cat-form-note">Only Cat Name is required <span class="cat-form-required">*</span></p>
+      <% if(locals.errors) { %>
+        <div class="cat-form-errors">
+          <% locals.errors.forEach(error=>{%>
             <p><%=error.msg%></p>
-       <% })%>
-    <%}%>
-    <form action="<%=locals.action%>" method="POST">
-      <label 
-        >Cat Name: <input type="text" name="catName" value="<%=locals.previousValues?.cat_name || ''%>"
+          <% })%>
+        </div>
+      <%}%>
+      <label class="cat-form-label"
+        ><span>Cat Name <span class="cat-form-required">*</span></span><input class="cat-form-input" type="text" name="catName" value="<%=locals.previousValues?.cat_name || ''%>"
       /></label>
-      <label for="birthDate">Birth Date<input type="date" name="birthDate" value="<%=locals.previousValues?.birth_date || ''%>"/></label>
-      <label for="sex">Sex
-        <select name="sex" id="sex">
+      <label class="cat-form-label" for="birthDate">Birth Date<input class="cat-form-input" type="date" name="birthDate" value="<%=locals.previousValues?.birth_date || ''%>"/></label>
+      <label class="cat-form-label" for="sex">Sex
+        <select class="cat-form-select" name="sex" id="sex">
           <option value="" <%= !locals.previousValues?.sex ? 'selected' : '' %>>Select sex</option>
           <option value="male" <%= locals.previousValues?.sex === 'male' ? 'selected' : '' %>>Male</option>
           <option value="female" <%= locals.previousValues?.sex === 'female' ? 'selected' : '' %>>Female</option>
         </select>
       </label>
-      <div>
-        Status: 
-        <label><input type="radio" name="isAlive" value="true" <%= locals.previousValues?.isalive == 'true' ||locals.previousValues?.isalive == true ? 'checked' : '' %>/>is Alive</label>
-        <label><input type="radio" name="isAlive" value="false"<%= locals.previousValues?.isalive == false ? 'checked' : '' %> />is in Heaven</label>
+      <div class="cat-form-radio-group">
+        <span>Status:</span>
+        <div class="cat-form-radio-options">
+          <label class="cat-form-radio-label"><input class="cat-form-radio" type="radio" name="isAlive" value="true" <%= locals.previousValues?.isalive == 'true' ||locals.previousValues?.isalive == true ? 'checked' : '' %>/>is Alive</label>
+          <label class="cat-form-radio-label"><input class="cat-form-radio" type="radio" name="isAlive" value="false"<%= locals.previousValues?.isalive == false ? 'checked' : '' %> />is in Heaven</label>
+        </div>
       </div>
 
-      <label>Personality <textarea name="personality"><%=locals.previousValues?.personality|| ''%></textarea></label>
-      <label
+      <label class="cat-form-label">Personality <textarea class="cat-form-textarea" name="personality"><%=locals.previousValues?.personality|| ''%></textarea></label>
+      <label class="cat-form-label"
         >Category
-        <select name="categoryId">
+        <select class="cat-form-select" name="categoryId">
           <option value="" <%= locals.previousValues?.cat_pattern_id == null ? 'selected' : '' %>>Select Category</option>
             <% locals.allCategories.forEach(category => { %>
                 <option value="<%= category.cat_pattern_id %>" <%= locals.previousValues?.cat_pattern_id == category.cat_pattern_id ? 'selected' : '' %>><%= category.pattern_name %></option>
             <% }) %>
         </select
       ></label>
-      <label
+      <label class="cat-form-label"
         >Cat's Mother
-        <select name="mother">
+        <select class="cat-form-select" name="mother">
           <option value="" <%= locals.previousValues?.mother_id == null ? 'selected' : '' %>>Select Mother</option>
              <% locals.allFCats.forEach(cat => { %>
                 <%if(cat.cat_id == locals.previousValues?.cat_id){return}%>
@@ -51,7 +57,8 @@
             <% }) %>
         </select
       ></label>
-      <button type="submit">Submit</button>
+      <button class="cat-form-button" type="submit">Submit</button>
+      <a class="cat-form-back" href="/category">Go Back To Home</a>
     </form>
   </body>
 </html>
