@@ -8,6 +8,7 @@ import {
   logoutUser,
   getAdminForm,
   postAdminForm,
+  getLoginFailure,
 } from "../controller/indexController.js";
 import passport from "passport";
 
@@ -33,4 +34,5 @@ indexRouter.route("/become-admin").get(getAdminForm).post(postAdminForm);
 
 indexRouter.get("/logout", logoutUser);
 
+indexRouter.get("/login-failure", getLoginFailure);
 export default indexRouter;

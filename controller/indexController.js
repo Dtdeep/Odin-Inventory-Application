@@ -118,3 +118,7 @@ export const postAdminForm = async (req, res) => {
       "Wrong Admin Password or you are already an admin or you are only a viewer (become a member first)",
   });
 };
+
+export const getLoginFailure = (req, res) => {
+  res.render("login-failure");
+};
