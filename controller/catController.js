@@ -128,7 +128,7 @@ export const getEditCatForm = async (req, res) => {
   const catId = req.params.catid;
   const currentCatValues = await catQueries.selectSpecificCat(catId);
 
-  if (currentCatValues.length > 0 && currentCatValues[0].birth_date) {
+  if (currentCatValues.length > 0 && currentCatValues.birth_date) {
     currentCatValues.birth_date = format(
       currentCatValues.birth_date,
       "yyyy-MM-dd",
@@ -140,7 +140,7 @@ export const getEditCatForm = async (req, res) => {
     `/cat/${catId}/update`,
     `Edit Cat Detail for ${currentCatValues.cat_name}`,
     [],
-    currentCatValues[0],
+    currentCatValues,
   );
 };
 
