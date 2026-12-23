@@ -26,6 +26,10 @@
         <%}%>
       </header>
 
+      <% if (category[0].description) { %>
+        <p class="category-description"><%= category[0].description %></p>
+      <% } %>
+
       <% if(allCatsInCategory.length > 0){%>
         <div class="category-grid">
           <% allCatsInCategory.forEach(cat=>{ %>

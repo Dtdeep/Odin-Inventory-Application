@@ -20,11 +20,17 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-md);
-  padding-block: var(--space-lg);
+  padding-block: var(--space-lg) var(--space-md);
 }
 
 .category-title {
   font-size: 3rem;
+  overflow-wrap: anywhere;
+}
+
+.category-description {
+  margin-bottom: var(--space-lg);
+  color: var(--color-muted);
   overflow-wrap: anywhere;
 }
 

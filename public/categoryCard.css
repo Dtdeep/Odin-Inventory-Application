@@ -36,6 +36,12 @@
   color: var(--color-muted);
 }
 
+.categoryCard-link:hover .categoryCard-description,
+.categoryCard-link:focus-visible .categoryCard-description {
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
 .categoryCard-author {
   margin-top: auto;
   padding-top: var(--space-sm);
