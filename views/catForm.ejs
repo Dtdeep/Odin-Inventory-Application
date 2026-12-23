@@ -32,12 +32,12 @@
       <div class="cat-form-radio-group">
         <span>Status:</span>
         <div class="cat-form-radio-options">
-          <label class="cat-form-radio-label"><input class="cat-form-radio" type="radio" name="isAlive" value="true" <%= locals.previousValues?.isalive == 'true' ||locals.previousValues?.isalive == true ? 'checked' : '' %>/>is Alive</label>
-          <label class="cat-form-radio-label"><input class="cat-form-radio" type="radio" name="isAlive" value="false"<%= locals.previousValues?.isalive == false ? 'checked' : '' %> />is in Heaven</label>
+          <label class="cat-form-radio-label"><input class="cat-form-radio" type="radio" name="isAlive" value="true" <%= locals.previousValues?.is_alive == 'true' ||locals.previousValues?.is_alive == true ? 'checked' : '' %>/>is Alive</label>
+          <label class="cat-form-radio-label"><input class="cat-form-radio" type="radio" name="isAlive" value="false"<%= locals.previousValues?.is_alive == false ? 'checked' : '' %> />is in Heaven</label>
         </div>
       </div>
 
-      <label class="cat-form-label">Personality <textarea class="cat-form-textarea" name="personality"><%=locals.previousValues?.personality|| ''%></textarea></label>
+      <label class="cat-form-label">Cat Description <textarea class="cat-form-textarea" name="personality"><%=locals.previousValues?.cat_description|| ''%></textarea></label>
       <label class="cat-form-label"
         >Category
         <select class="cat-form-select" name="categoryId">
