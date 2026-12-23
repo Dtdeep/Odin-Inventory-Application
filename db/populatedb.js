@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS cat_pattern(
 
 CREATE TABLE IF NOT EXISTS cat (
     cat_id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    cat_name VARCHAR(128) NOT NULL,
+    cat_name VARCHAR(128) NOT NULL UNIQUE,
     birth_date DATE,
     sex sex_cat,
     is_alive BOOL,
